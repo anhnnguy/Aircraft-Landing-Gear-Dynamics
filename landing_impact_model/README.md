@@ -290,7 +290,135 @@ La vérification du bilan énergétique confirme la cohérence interne du modèl
 
 ![Résidu énergétique](results/energy_residual.png)
 
-### 10.4 Conclusion
+### 10.4 Comparaison avec une solution analytique de référence
+
+#### Objectif
+
+Cette validation consiste à comparer la solution numérique obtenue avec `scipy.integrate.solve_ivp` à une solution analytique de référence, afin de vérifier la précision du modèle numérique pendant la phase de contact.
+
+#### Formulation analytique
+
+Pendant la phase de contact, l'équation du mouvement est :
+
+$$
+m\ddot{z}+c_c\dot{z}+k_cz=mg
+$$
+
+Les paramètres caractéristiques du système sont définis par :
+
+$$
+\omega_n=\sqrt{\frac{k_c}{m}}
+$$
+
+$$
+\zeta=\frac{c_c}{2\sqrt{mk_c}}
+$$
+
+$$
+\omega_d=\omega_n\sqrt{1-\zeta^2}
+$$
+
+La position d'équilibre statique est :
+
+$$
+z_{eq}=\frac{mg}{k_c}
+$$
+
+Pour un régime sous-amorti ($\zeta<1$), la solution analytique s'écrit :
+
+$$
+z(t)=z_{eq}+e^{-\zeta\omega_nt}
+\left[A\cos(\omega_dt)+B\sin(\omega_dt)\right]
+$$
+
+avec :
+
+$$
+A=z_0-z_{eq}
+$$
+
+$$
+B=\frac{v_0+\zeta\omega_n A}{\omega_d}
+$$
+
+La vitesse analytique est obtenue par dérivation de cette expression.
+
+#### Méthode de comparaison
+
+La solution analytique est calculée indépendamment de la résolution numérique. Les deux solutions sont ensuite évaluées aux mêmes instants afin de comparer :
+
+- la position verticale $z(t)$ ;
+- la vitesse verticale $\dot{z}(t)$ ;
+- les erreurs absolues de position et de vitesse.
+
+Les erreurs sont définies par :
+
+$$
+e_z(t)=z_{\mathrm{num}}(t)-z_{\mathrm{ana}}(t)
+$$
+
+$$
+e_v(t)=\dot{z}_{\mathrm{num}}(t)-\dot{z}_{\mathrm{ana}}(t)
+$$
+
+Les indicateurs utilisés sont l'erreur absolue maximale et l'erreur quadratique moyenne (RMS).
+
+La comparaison est effectuée sur la phase de contact valide, entre 0,0005 s et 2,0 s.
+
+#### Résultats
+
+Les paramètres caractéristiques obtenus sont :
+
+| Grandeur | Résultat |
+|:---|---:|
+| Fréquence propre non amortie $\omega_n$ | 7,561141 rad/s |
+| Taux d'amortissement $\zeta$ | 0,594217 |
+| Fréquence propre amortie $\omega_d$ | 6,081462 rad/s |
+| Position d'équilibre statique $z_{eq}$ | 0,171591 m |
+
+Les erreurs entre les deux solutions sont présentées ci-dessous :
+
+| Indicateur | Résultat |
+|:---|---:|
+| Erreur maximale de position | $2,0315\times10^{-7}$ m |
+| Erreur RMS de position | $6,7584\times10^{-8}$ m |
+| Erreur maximale de vitesse | $3,0499\times10^{-6}$ m/s |
+| Erreur RMS de vitesse | $5,0986\times10^{-7}$ m/s |
+
+#### Comparaison graphique
+
+Les figures suivantes présentent la comparaison entre les solutions numérique et analytique, ainsi que les erreurs correspondantes.
+
+**Comparaison des positions :**
+
+![Comparaison des positions numériques et analytiques](results/reference_position.png)
+
+**Comparaison des vitesses :**
+
+![Comparaison des vitesses numériques et analytiques](results/reference_velocity.png)
+
+**Évolution des erreurs :**
+
+![Erreurs absolues de position et de vitesse](results/reference_errors.png)
+
+#### Analyse des résultats
+
+Les erreurs maximales obtenues sont très faibles :
+
+- L'erreur maximale de position est de l'ordre de $10^{-7}$ m.
+- L'erreur maximale de vitesse est de l'ordre de $10^{-6}$ m/s.
+
+Les solutions numérique et analytique présentent donc une excellente concordance sur l'intervalle étudié.
+
+La phase de contact étant maintenue pendant toute la durée de comparaison, la solution analytique reste applicable sur l'ensemble de cet intervalle.
+
+#### Conclusion
+
+Cette comparaison confirme la précision de la résolution numérique du modèle à un degré de liberté. Les résultats obtenus montrent que la solution numérique reproduit fidèlement la solution analytique de référence dans le cadre des hypothèses du modèle linéaire pendant la phase de contact.
+
+Associée aux validations de convergence numérique et du bilan énergétique, cette comparaison complète la validation numérique du modèle à 1 DDL.
+
+### 10.5 Conclusion
 
 Les deux vérifications montrent que l'implémentation numérique est cohérente avec les équations mathématiques du modèle à un degré de liberté.
 
