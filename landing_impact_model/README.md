@@ -104,6 +104,9 @@ Landing_Impact_Model/
 ├── etude_influence_amortissement.py
 ├── etude_influence_masse.py
 ├── landing_impact.py
+├── validation_convergence.py
+├── validation_energy.py
+├── validation_reference.py
 ├── README.md
 └── results/
     ├── influence_vitesse/
@@ -131,6 +134,16 @@ Landing_Impact_Model/
     ├── landing_impact_acceleration.png
     ├── landing_impact_contact_force.png
     └── landing_impact_data.csv
+    └── convergence_analysis.png
+    └── convergence_errors.png
+    └── convergence_results.cvs
+    └── energy_balance_results.cvs
+    └── energy_revolution.png
+    └── energy_residual.png
+    └── reference_errors.png
+    └── reference_position.png
+    └── reference_velocity.png
+    └── reference_comparision.csv
 ```
 
 ## 8. Exécution du programme
