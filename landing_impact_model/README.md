@@ -178,7 +178,44 @@ Les erreurs maximales obtenues sont :
 
 Ces erreurs très faibles confirment la précision numérique de la résolution.
 
-### 10.2 Vérification du bilan énergétique
+### 10.2 Convergence numérique
+Une étude de convergence numérique a été réalisée afin de vérifier la stabilité des résultats du modèle 1-DOF en faisant varier le pas d'intégration maximal entre 0,010 s et 0,000625 s.
+
+Les tolérances numériques du solveur `DOP853` ont été maintenues constantes :
+
+- `rtol = 1e-10`
+- `atol = 1e-12`
+
+**Résultats :**
+
+| Pas maximal $(s)$ | Compression maximale $(mm)$ | Force maximale $(kN)$ | Accélération maximale $(m/s^2)$ |
+|---:|---:|---:|---:|
+| 0,010000 | 292,618927 | 22,475291 | 17,716382 |
+| 0,005000 | 292,618927 | 22,475291 | 17,716382 |
+| 0,002500 | 292,618927 | 22,475291 | 17,716382 |
+| 0,001250 | 292,618927 | 22,475291 | 17,716382 |
+| 0,000625 | 292,618927 | 22,475291 | 17,716382 |
+
+Le temps correspondant à la compression maximale reste également stable, à environ **0,22427 s**.
+
+Les écarts relatifs par rapport à la simulation de référence (pas maximal de 0,000625 s) restent inférieurs à **10⁻⁸ %** pour les grandeurs étudiées.
+
+**Analyse :**
+
+Les résultats montrent une très forte stabilité numérique lorsque le pas d'intégration maximal diminue. Les variations observées sont extrêmement faibles et ne modifient pas les grandeurs physiques caractéristiques du système.
+
+On peut donc considérer que les résultats du modèle 1-DOF sont numériquement stables vis-à-vis du pas d'intégration maximal étudié.
+
+**Fichiers générés :**
+
+Les résultats de cette validation sont disponibles dans le dossier `results/` :
+
+- `convergence_results.csv` : tableau des résultats et des erreurs relatives.
+- `convergence_analysis.png` : évolution des grandeurs caractéristiques en fonction du pas d'intégration.
+- `convergence_errors.png` : évolution des erreurs relatives.
+
+Script utilisé : `validation_convergence.py`.
+### 10.3 Vérification du bilan énergétique
 
 Le bilan énergétique a également été vérifié à partir de l'équation :
 
@@ -195,7 +232,7 @@ Le résidu énergétique maximal obtenu est de **0,02434 J**, pour une énergie 
 
 Ce résultat confirme la cohérence énergétique de la simulation, dans les limites des erreurs d'intégration numérique.
 
-### 10.3 Conclusion
+### 10.4 Conclusion
 
 Les deux vérifications montrent que l'implémentation numérique est cohérente avec les équations mathématiques du modèle à un degré de liberté.
 
