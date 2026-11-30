@@ -216,21 +216,79 @@ Les résultats de cette validation sont disponibles dans le dossier `results/` :
 
 Script utilisé : `validation_convergence.py`.
 ### 10.3 Vérification du bilan énergétique
+#### Objectif
 
-Le bilan énergétique a également été vérifié à partir de l'équation :
+Cette validation vise à vérifier la cohérence énergétique du modèle dynamique à un degré de liberté en contrôlant le bilan entre les variations d'énergie cinétique, l'énergie élastique stockée dans le ressort, le travail de la pesanteur et l'énergie dissipée par l'amortisseur.
 
-$$\Delta E_c + \Delta E_e = E_p - E_d$$
+#### Formulation du bilan énergétique
+
+Le bilan énergétique du système s'écrit :
+
+$$
+\Delta E_c + \Delta E_e = W_p - E_d
+$$
 
 avec :
 
-- $E_c$ : énergie cinétique ;
-- $E_e$ : énergie élastique stockée dans le ressort ;
-- $E_p$ : énergie potentielle ;
-- $E_d$ : énergie dissipée par l'amortisseur.
+- $E_c = \frac{1}{2}m\dot{z}^2$ : énergie cinétique ;
+- $E_e = \frac{1}{2}k_c z^2$ : énergie élastique stockée dans le ressort ;
+- $W_p = mg(z-z_0)$ : travail de la pesanteur ;
+- $E_d = \displaystyle\int_0^t c_c\dot{z}^2\,dt$ : énergie dissipée par l'amortisseur pendant le contact.
 
-Le résidu énergétique maximal obtenu est de **0,02434 J**, pour une énergie cinétique initiale de **3797,75 J**.
+Le résidu énergétique est défini par :
 
-Ce résultat confirme la cohérence énergétique de la simulation, dans les limites des erreurs d'intégration numérique.
+$$
+R(t)=\Delta E_c+\Delta E_e-W_p+E_d
+$$
+
+Un résidu proche de zéro indique que le bilan énergétique est respecté.
+
+#### Méthode numérique
+
+L'énergie dissipée par l'amortisseur est calculée par intégration simultanée avec les équations du mouvement, en introduisant une variable d'état supplémentaire :
+
+$$
+\dot{E}_d =
+\begin{cases}
+c_c\dot{z}^2 & \text{si le contact est actif} \\
+0 & \text{sinon}
+\end{cases}
+$$
+
+La résolution numérique est réalisée avec `scipy.integrate.solve_ivp`, en utilisant les mêmes paramètres et tolérances numériques que le modèle principal.
+
+#### Résultats
+
+Les résultats obtenus sont présentés dans le tableau suivant :
+
+| Grandeur | Résultat |
+|:---|---:|
+| Énergie cinétique initiale | 3797,745625 J |
+| Énergie cinétique finale | 0,00005974 J |
+| Énergie élastique finale | 686,904453 J |
+| Travail de la pesanteur final | 1374,114544 J |
+| Énergie dissipée finale | 4484,955657 J |
+| Résidu absolu maximal | $2,1781 \times 10^{-10}$ J |
+| Erreur relative maximale | $5,7352 \times 10^{-12}\ \%$ |
+| Résidu énergétique final | $-5,1841 \times 10^{-11}$ J |
+
+#### Analyse des résultats
+
+Le résidu énergétique absolu maximal est de l'ordre de $10^{-10}$ J. L'erreur relative maximale est de l'ordre de $10^{-12}\ \%$, ce qui représente un écart extrêmement faible par rapport aux énergies mises en jeu dans le système.
+
+Le travail positif de la pesanteur contribue à l'énergie totale disponible pendant la compression, tandis que le ressort stocke une partie de cette énergie et que l'amortisseur en dissipe une autre partie.
+
+Ces résultats montrent que le bilan énergétique est respecté avec une très grande précision numérique.
+
+#### Conclusion
+
+La vérification du bilan énergétique confirme la cohérence interne du modèle numérique à un degré de liberté. Associée à l'étude de convergence numérique, elle constitue une étape supplémentaire dans la validation numérique du modèle, sous réserve des hypothèses simplificatrices retenues.
+
+#### Figures
+
+![Évolution des énergies](results/energy_evolution.png)
+
+![Résidu énergétique](results/energy_residual.png)
 
 ### 10.4 Conclusion
 
