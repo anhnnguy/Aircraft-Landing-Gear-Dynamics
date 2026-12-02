@@ -41,6 +41,50 @@ ressort-amortisseur représentant le pneumatique.
 Les valeurs numériques de ces paramètres seront déterminées lors
 de la tâche 2.2.
 
+### 2.2. Recherche bibliographique et identification des paramètres
+
+Les paramètres physiques du modèle à 2 degrés de liberté sont
+identifiés à partir de l'étude de Kang et al. (2023).
+
+L'étude présente un modèle d'avion de référence (*benchmarked
+aircraft model*) comprenant les paramètres de masse, de raideur
+et d'amortissement du train d'atterrissage.
+
+Pour représenter une seule jambe du train principal, la masse
+suspendue est estimée en répartissant la masse du fuselage entre
+les deux trains principaux, en supposant une répartition
+symétrique.
+
+#### Paramètres retenus
+
+| Paramètre | Valeur | Unité | Origine |
+|---|---:|---|---|
+| $m_s$ | 816.5 | $kg$ | $m_0 /2$ |
+| $m_u$ | 18 | $kg$ | Kang et al. (2023) |
+| $k_s$ | 46680 | $N/m$ | Kang et al. (2023) |
+| $c_s$ | 7337 | $N.s/m$ | Kang et al. (2023) |
+| $k_t$ | 412000 | $N/m$ | Kang et al. (2023) |
+| $c_t$ | 0 | $N.s/m$ | Hypothèse de simplification |
+
+#### Hypothèses complémentaires
+
+- La masse suspendue est répartie équitablement entre les deux
+  trains principaux.
+- Le comportement de l'amortisseur est représenté par un modèle
+  linéaire équivalent.
+- L'amortissement du pneumatique est négligé dans cette première
+  version du modèle.
+- Les paramètres retenus correspondent au modèle d'avion de
+  référence présenté dans le Tableau 3 de l'article.
+
+#### Référence bibliographique
+
+Kang, B.-H., et al. (2023). *Linear and Nonlinear Models for
+Drop Simulation of an Aircraft Landing Gear System with MR
+Dampers*. Actuators, 12(7), 287.
+
+https://doi.org/10.3390/act12070287
+
 ## 3. Repère et degrés de liberté
 
 Le mouvement est étudié uniquement suivant l'axe vertical Oz.
