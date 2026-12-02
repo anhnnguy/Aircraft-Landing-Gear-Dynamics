@@ -98,9 +98,9 @@ devra être intégrée dans le modèle numérique.
 
 La force transmise entre les deux masses est définie par :
 
-$
+$$
 F_s=k_s(z_s-z_u)+c_s(\dot z_s-\dot z_u)
-$
+$$
 
 Cette force dépend du déplacement relatif et de la vitesse relative
 entre les deux masses.
@@ -125,30 +125,30 @@ d'équilibre statique, les équations dynamiques s'écrivent :
 
 Pour la masse suspendue :
 
-$
+$$
 m_s\ddot z_s=-F_s
-$
+$$
 
 Pour la masse non suspendue :
 
-$
+$$
 m_u\ddot z_u=F_s-F_t
-$
+$$
 
 En substituant les expressions des forces, on obtient :
 
-$
+$$
 m_s\ddot z_s+
 c_s(\dot z_s-\dot z_u)+
 k_s(z_s-z_u)=0
-$
+$$
 
-$
+$$
 m_u\ddot z_u-
 c_s(\dot z_s-\dot z_u)-
 k_s(z_s-z_u)+
 c_t\dot z_u+k_tz_u=0
-$
+$$
 
 Ces deux équations constituent la base mathématique du modèle
 dynamique à deux degrés de liberté.
