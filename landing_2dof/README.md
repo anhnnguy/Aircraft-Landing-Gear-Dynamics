@@ -58,13 +58,13 @@ Les deux degrés de liberté sont définis par :
 
 Le vecteur des coordonnées généralisées est :
 
-$
+$$
 q(t)=
 \begin{bmatrix}
 z_s(t)\\
 z_u(t)
 \end{bmatrix}
-$
+$$
 
 Les deux déplacements sont mesurés suivant le même axe et avec
 la même convention de signe.
@@ -110,9 +110,9 @@ entre les deux masses.
 Dans la phase de contact, la force exercée par le pneumatique
 est représentée par :
 
-$
+$$
 F_t=k_tz_u+c_t\dot z_u
-$
+$$
 
 Cette formulation constitue une première approximation linéaire.
 La condition de contact avec le sol sera précisée lors du développement
