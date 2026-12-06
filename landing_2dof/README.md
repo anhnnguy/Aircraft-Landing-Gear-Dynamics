@@ -1,224 +1,554 @@
-# Modélisation dynamique du train d'atterrissage — Modèle à 2 DDL
 
-## 1. Objectif
+# Modélisation dynamique du train d'atterrissage d'un avion
+## Modèle à 2 degrés de liberté (2 DDL)
 
-L'objectif de cette deuxième phase est de développer un modèle dynamique
-à deux degrés de liberté (2 DDL) représentant le comportement vertical
-d'un train d'atterrissage d'avion lors de l'atterrissage.
+## 1. Objectif du projet
 
-Ce modèle constitue une extension du modèle simplifié à un degré de liberté
-(1 DDL), développé et validé précédemment.
+L'objectif de ce projet est de développer un modèle dynamique simplifié d'un train d'atterrissage d'avion afin d'étudier son comportement vertical lors de l'impact avec le sol.
 
-Il permet de représenter séparément le mouvement de la masse suspendue
-et celui de la masse non suspendue.
+Après avoir développé et validé un premier modèle à 1 degré de liberté (1 DDL), cette deuxième étape consiste à construire un modèle à 2 degrés de liberté (2 DDL).
 
-## 2. Description du modèle physique
+Ce modèle permet de représenter séparément :
 
-Le système est représenté par deux masses concentrées :
+- Le mouvement de la masse suspendue (fuselage et structure associée).
+- Le mouvement de la masse non suspendue (roue et éléments associés).
+- Le comportement de l'amortisseur entre les deux masses.
+- La déformation du pneu au contact du sol.
 
-- $m_s$ : masse suspendue (partie supérieure), représentant la masse
-  de l'avion équivalente supportée par le train d'atterrissage.
-- $m_u$ : masse non suspendue (partie inférieure), représentant
-  l'ensemble roue-axe et les éléments mobiles associés.
+L'objectif est également d'étudier les forces transmises, les accélérations et la dissipation d'énergie pendant l'atterrissage.
 
-Les deux masses sont reliées par un système ressort-amortisseur
-représentant l'amortisseur du train d'atterrissage.
+## 2. Modèle physique
 
-La masse non suspendue est reliée au sol par un système équivalent
-ressort-amortisseur représentant le pneumatique.
+Le système est représenté par deux masses reliées par un amortisseur linéaire et un ressort.
 
-### 2.1. Paramètres physiques
+- **Masse suspendue** : représente une partie de la structure de l'avion.
+- **Masse non suspendue** : représente la roue et les éléments associés.
+- **Amortisseur** : modélisé par un ressort de raideur $k_s$ et un amortissement visqueux $c_s$.
+- **Pneu** : modélisé par un ressort de raideur $k_t$ et un amortissement visqueux $c_t$.
 
-| Symbole | Description | Unité |
-|---|---|---|
-| $m_s$ | Masse suspendue | $kg$ |
-| $m_u$ | Masse non suspendue | $kg$ |
-| $k_s$ | Raideur équivalente de l'amortisseur | $N/m$ |
-| $c_s$ | Coefficient d'amortissement de l'amortisseur | $N·s/m$ |
-| $k_t$ | Raideur équivalente du pneumatique | $N/m$ |
-| $c_t$ | Coefficient d'amortissement du pneumatique | $N·s/m$ |
-
-Les valeurs numériques de ces paramètres seront déterminées lors
-de la tâche 2.2.
-
-### 2.2. Recherche bibliographique et identification des paramètres
-
-Les paramètres physiques du modèle à 2 degrés de liberté sont
-identifiés à partir de l'étude de Kang et al. (2023).
-
-L'étude présente un modèle d'avion de référence (*benchmarked
-aircraft model*) comprenant les paramètres de masse, de raideur
-et d'amortissement du train d'atterrissage.
-
-Pour représenter une seule jambe du train principal, la masse
-suspendue est estimée en répartissant la masse du fuselage entre
-les deux trains principaux, en supposant une répartition
-symétrique.
-
-#### Paramètres retenus
-
-| Paramètre | Valeur | Unité | Origine |
-|---|---:|---|---|
-| $m_s$ | 816.5 | $kg$ | $m_0 /2$ |
-| $m_u$ | 18 | $kg$ | Kang et al. (2023) |
-| $k_s$ | 46680 | $N/m$ | Kang et al. (2023) |
-| $c_s$ | 7337 | $N.s/m$ | Kang et al. (2023) |
-| $k_t$ | 412000 | $N/m$ | Kang et al. (2023) |
-| $c_t$ | 0 | $N.s/m$ | Hypothèse de simplification |
-
-#### Hypothèses complémentaires
-
-- La masse suspendue est répartie équitablement entre les deux
-  trains principaux.
-- Le comportement de l'amortisseur est représenté par un modèle
-  linéaire équivalent.
-- L'amortissement du pneumatique est négligé dans cette première
-  version du modèle.
-- Les paramètres retenus correspondent au modèle d'avion de
-  référence présenté dans le Tableau 3 de l'article.
-
-#### Référence bibliographique
-
-Kang, B.-H., et al. (2023). *Linear and Nonlinear Models for
-Drop Simulation of an Aircraft Landing Gear System with MR
-Dampers*. Actuators, 12(7), 287.
-
-https://doi.org/10.3390/act12070287
-
-## 3. Repère et degrés de liberté
-
-Le mouvement est étudié uniquement suivant l'axe vertical Oz.
-
-La convention adoptée est la suivante :
-
-- L'axe Oz est vertical.
-- Le sens positif est orienté vers le bas.
-- Le sol constitue le repère de référence.
-
-Les deux degrés de liberté sont définis par :
+Le système possède deux degrés de liberté :
 
 - $z_s(t)$ : déplacement vertical de la masse suspendue.
 - $z_u(t)$ : déplacement vertical de la masse non suspendue.
 
-Le vecteur des coordonnées généralisées est :
+## 3. Paramètres du modèle
+
+Les paramètres utilisés sont les suivants :
+
+| Paramètre | Description | Valeur | Unité |
+|---|---|---:|---|
+| $m_s$ | Masse suspendue | 680 | kg |
+| $m_u$ | Masse non suspendue | 18 | kg |
+| $k_s$ | Raideur de l'amortisseur | 46 680 | N/m |
+| $c_s$ | Coefficient d'amortissement de l'amortisseur | 7 337 | N·s/m |
+| $k_t$ | Raideur du pneu | 412 000 | N/m |
+| $c_t$ | Coefficient d'amortissement du pneu | 0 | N·s/m |
+| $g$ | Accélération de la pesanteur | 9.807 | m/s² |
+| $v_0$ | Vitesse verticale initiale | 3.05 | m/s |
+
+**Remarque sur les paramètres :**
+
+Les valeurs de masse, de raideur du pneu et de vitesse initiale sont issues du Tableau 1 de l'article de Kang et al. (2023).
+
+Les valeurs de raideur et d'amortissement de l'amortisseur sont reprises du Tableau 3 du même article, correspondant à un autre modèle de train d'atterrissage.
+
+Ces paramètres sont donc regroupés pour construire un modèle simplifié à 2 DDL. Ils ne constituent pas un jeu de paramètres expérimental directement fourni pour un même essai.
+
+L'amortisseur réel étant non linéaire, son comportement est ici approximé par un ressort linéaire et un amortisseur visqueux.
+
+## 4. Références bibliographiques
+
+Le modèle s'appuie principalement sur la référence suivante :
+
+Kang et al. (2023), *Linear and Nonlinear Models for Drop Simulation of an Aircraft Landing Gear System with MR Dampers*, Actuators, 12(7), 287.
+
+DOI : https://doi.org/10.3390/act12070287
+
+Cet article fournit des paramètres mécaniques et des conditions initiales utilisés comme références pour construire le modèle simplifié.
+
+## 5. Hypothèses et conventions
+
+Les hypothèses suivantes sont retenues :
+
+- Le mouvement est uniquement vertical.
+- Les deux masses sont considérées comme rigides.
+- L'amortisseur est représenté par un ressort linéaire et un amortissement visqueux.
+- Le pneu est représenté par un ressort linéaire.
+- Le contact entre le pneu et le sol est un contact unilatéral.
+- Les frottements et les mouvements horizontaux sont négligés.
+- Les coefficients mécaniques sont considérés comme constants.
+- La gravité est prise en compte explicitement dans les équations du mouvement.
+
+### 5.1. Convention des déplacements
+
+L'axe vertical est orienté vers le bas.
+
+Les déplacements $z_s$ et $z_u$ sont mesurés à partir de la position correspondant au premier contact du pneu avec le sol.
+
+Ainsi :
+
+- $z_s > 0$ : déplacement de la masse suspendue vers le bas.
+- $z_u > 0$ : compression du pneu.
+- $z_u \leq 0$ : absence de compression du pneu et perte de contact avec le sol.
+
+Les conditions initiales sont :
 
 $$
-q(t)=
-\begin{bmatrix}
-z_s(t)\\
-z_u(t)
-\end{bmatrix}
+z_s(0)=0
 $$
 
-Les deux déplacements sont mesurés suivant le même axe et avec
-la même convention de signe.
+$$
+z_u(0)=0
+$$
 
-## 4. Hypothèses simplificatrices
+$$
+\dot z_s(0)=v_0
+$$
 
-Pour établir le modèle initial, les hypothèses suivantes sont retenues :
+$$
+\dot z_u(0)=v_0
+$$
 
-1. Le mouvement est limité à la direction verticale.
-2. Les deux masses sont considérées comme des masses ponctuelles
-   concentrées.
-3. L'amortisseur du train est représenté par un ressort linéaire
-   de raideur $k_s$ et un amortisseur visqueux de coefficient $c_s$.
-4. Le pneumatique est représenté par un ressort linéaire
-   de raideur $k_t$ et un amortisseur visqueux de coefficient $c_t$.
-5. Les mouvements de rotation de la roue et les déplacements
-   horizontaux sont négligés.
-6. Le sol est supposé horizontal, rigide et immobile.
-7. Les caractéristiques mécaniques sont considérées comme constantes.
-8. Les non-linéarités de l'amortisseur et du pneumatique ne sont
-   pas prises en compte dans cette première formulation.
+avec :
 
-**Remarque :** Le contact entre le pneumatique et le sol est un contact
-unilatéral. Le pneumatique peut exercer une force de compression sur
-le sol, mais ne peut pas exercer une force de traction. Cette condition
-devra être intégrée dans le modèle numérique.
+$$
+v_0=3.05\ \text{m/s}
+$$
 
-## 5. Forces mécaniques
+## 6. Modélisation mathématique
 
-### 5.1. Force de l'amortisseur
+### 6.1. Force dans l'amortisseur
 
-La force transmise entre les deux masses est définie par :
+La force exercée par l'amortisseur dépend de la différence de déplacement et de vitesse entre les deux masses.
 
 $$
 F_s=k_s(z_s-z_u)+c_s(\dot z_s-\dot z_u)
 $$
 
-Cette force dépend du déplacement relatif et de la vitesse relative
-entre les deux masses.
+Où :
 
-### 5.2. Force du pneumatique
+- $k_s$ : raideur de l'amortisseur.
+- $c_s$ : coefficient d'amortissement.
+- $z_s-z_u$ : déformation de l'amortisseur.
+- $\dot z_s-\dot z_u$ : vitesse relative entre les deux masses.
 
-Dans la phase de contact, la force exercée par le pneumatique
-est représentée par :
+### 6.2. Force dans le pneu
+
+Le pneu ne peut pas exercer une force de traction sur le sol. La force de contact est donc définie par une loi unilatérale.
 
 $$
-F_t=k_tz_u+c_t\dot z_u
+F_t =
+\begin{cases}
+0 & \text{si } z_u \leq 0 \\
+\max(0,k_tz_u+c_t\dot z_u) & \text{si } z_u > 0
+\end{cases}
 $$
 
-Cette formulation constitue une première approximation linéaire.
-La condition de contact avec le sol sera précisée lors du développement
-du modèle numérique.
+Où :
 
-## 6. Équations du mouvement
+- $k_t$ : raideur du pneu.
+- $c_t$ : coefficient d'amortissement du pneu.
+- $z_u$ : compression du pneu.
 
-En considérant les déplacements mesurés autour de la position
-d'équilibre statique, les équations dynamiques s'écrivent :
+### 6.3. Équations du mouvement
+
+En appliquant la deuxième loi de Newton à chaque masse, on obtient les équations suivantes.
+
+**Pour la masse suspendue :**
+
+$$
+m_s\ddot z_s=m_sg-F_s
+$$
+
+**Pour la masse non suspendue :**
+
+$$
+m_u\ddot z_u=m_ug+F_s-F_t
+$$
+
+En remplaçant les forces par leurs expressions :
+
+$$
+\ddot z_s=g-\frac{k_s(z_s-z_u)+c_s(\dot z_s-\dot z_u)}{m_s}
+$$
+
+$$
+\ddot z_u=g+\frac{k_s(z_s-z_u)+c_s(\dot z_s-\dot z_u)-F_t}{m_u}
+$$
+
+Ces deux équations différentielles couplées constituent le modèle dynamique à 2 degrés de liberté.
+
+## 7. Position d'équilibre statique
+
+À l'équilibre statique, les vitesses et les accélérations sont nulles.
+
+On a donc :
+
+$$
+\dot z_s=\dot z_u=0
+$$
+
+$$
+\ddot z_s=\ddot z_u=0
+$$
 
 Pour la masse suspendue :
 
 $$
-m_s\ddot z_s=-F_s
+F_{s,eq}=m_sg
+$$
+
+La compression statique de l'amortisseur est alors :
+
+$$
+\Delta z_{s,eq}=\frac{m_sg}{k_s}
 $$
 
 Pour la masse non suspendue :
 
 $$
-m_u\ddot z_u=F_s-F_t
+F_{t,eq}=(m_s+m_u)g
 $$
 
-En substituant les expressions des forces, on obtient :
+La compression statique du pneu est :
 
 $$
-m_s\ddot z_s+
-c_s(\dot z_s-\dot z_u)+
-k_s(z_s-z_u)=0
+z_{u,eq}=\frac{(m_s+m_u)g}{k_t}
 $$
 
+La position d'équilibre de la masse suspendue est :
+
 $$
-m_u\ddot z_u-
-c_s(\dot z_s-\dot z_u)-
-k_s(z_s-z_u)+
-c_t\dot z_u+k_tz_u=0
+z_{s,eq}=z_{u,eq}+\Delta z_{s,eq}
 $$
 
-Ces deux équations constituent la base mathématique du modèle
-dynamique à deux degrés de liberté.
+Ces expressions permettent de vérifier la cohérence du modèle numérique.
 
-## 7. Organisation du développement
+## 8. Implémentation numérique
 
-Le développement du modèle 2 DDL est organisé en plusieurs étapes :
+Le modèle est implémenté en Python.
 
-| Tâche | Description |
+Les bibliothèques utilisées sont :
+
+| Bibliothèque | Utilisation |
 |---|---|
-| 2.1 | Définition du modèle physique et des hypothèses |
-| 2.2 | Recherche et identification des paramètres physiques |
-| 2.3 | Établissement du système d'équations différentielles |
-| 2.4 | Développement du programme Python |
-| 2.5 | Simulation de l'atterrissage |
-| 2.6 | Analyse des résultats numériques |
-| 2.7 | Validation et comparaison avec le modèle 1 DDL |
+| NumPy | Calcul numérique et manipulation des tableaux |
+| SciPy | Résolution des équations différentielles |
+| Matplotlib | Tracé des courbes et visualisation des résultats |
+| Pandas | Exportation et analyse des résultats sous forme de tableaux CSV |
 
-## 8. État d'avancement
+Le système différentiel est résolu avec la fonction `solve_ivp` de SciPy.
 
-- [x] Définition de la structure physique à deux masses.
-- [x] Définition des deux degrés de liberté.
-- [x] Choix du repère et de la convention de signe.
-- [x] Définition des hypothèses simplificatrices.
-- [x] Première formulation des forces mécaniques.
-- [x] Établissement des équations dynamiques initiales.
-- [ ] Identification des paramètres physiques.
-- [ ] Développement et simulation numérique.
-- [ ] Validation du modèle.
+Les résultats sont ensuite exploités pour calculer :
+
+- Les déplacements des deux masses.
+- Les vitesses et les accélérations.
+- La compression maximale de l'amortisseur.
+- La compression maximale du pneu.
+- Les forces maximales dans l'amortisseur et le pneu.
+- Les temps correspondant aux compressions maximales.
+
+## 9. Résultats de la simulation
+
+Pour les paramètres définis précédemment, les principaux résultats numériques obtenus sont :
+
+| Grandeur | Résultat | Unité |
+|---|---:|---|
+| Compression maximale de l'amortisseur | 0.263268 | m |
+| Compression maximale du pneu | 0.053701 | m |
+| Force maximale de l'amortisseur | 21 799.32 | N |
+| Force maximale du pneu | 22 124.81 | N |
+| Accélération maximale de la masse suspendue (valeur absolue) | 22.2508 | m/s² |
+| Accélération maximale de la masse non suspendue (valeur absolue) | 131.1851 | m/s² |
+| Temps de compression maximale de l'amortisseur | 0.2095 | s |
+| Temps de compression maximale du pneu | 0.0565 | s |
+
+Ces résultats montrent que la masse non suspendue présente des accélérations plus importantes que la masse suspendue, en raison de sa faible masse et de la raideur élevée du pneu.
+
+Les forces maximales dans l'amortisseur et le pneu sont proches, mais elles ne sont pas nécessairement atteintes au même instant.
+
+## 10. Validation du modèle
+
+Plusieurs validations sont réalisées afin de vérifier la cohérence physique et numérique du modèle.
+
+### 10.1. Validation A – Convergence numérique
+#### Objectif
+
+Cette validation permet de vérifier que les résultats du modèle dynamique à 2 degrés de liberté ne dépendent pas significativement du pas d'intégration numérique.
+
+La convergence est étudiée en faisant varier le paramètre `max_step` du solveur `solve_ivp`, tout en conservant les mêmes conditions initiales, les mêmes paramètres physiques et les mêmes tolérances numériques.
+
+Les paramètres du solveur sont :
+
+- Méthode : RK45
+- `rtol = 1e-8`
+- `atol = 1e-10`
+- Pas d'intégration maximal étudié : de 0.002 s à 0.0000625 s.
+
+La simulation utilisant `max_step = 0.0000625 s` est choisie comme référence numérique.
+
+#### Résultats de convergence
+
+| max_step (s) | Compression amortisseur (m) | Compression pneu (m) | Force amortisseur (N) | Force pneu (N) |
+|---:|---:|---:|---:|---:|
+| 0.002000 | 0.26326771 | 0.05370100 | 21799.320336 | 22124.812217 |
+| 0.001000 | 0.26326771 | 0.05370100 | 21799.320343 | 22124.812223 |
+| 0.000500 | 0.26326771 | 0.05370100 | 21799.320343 | 22124.812224 |
+| 0.000250 | 0.26326771 | 0.05370100 | 21799.320343 | 22124.812224 |
+| 0.000125 | 0.26326771 | 0.05370100 | 21799.320343 | 22124.812224 |
+| 0.0000625 | 0.26326771 | 0.05370100 | 21799.320343 | 22124.812224 |
+
+Les accélérations maximales obtenues sont également très stables :
+
+| max_step (s) | Accélération masse suspendue (m/s²) | Accélération masse non suspendue (m/s²) |
+|---:|---:|---:|
+| 0.002000 | 22.250824 | 131.185076 |
+| 0.001000 | 22.250824 | 131.185076 |
+| 0.000500 | 22.250824 | 131.185076 |
+| 0.000250 | 22.250824 | 131.185077 |
+| 0.000125 | 22.250824 | 131.185078 |
+| 0.0000625 | 22.250824 | 131.185078 |
+
+#### Analyse des erreurs relatives
+
+Les erreurs relatives sont calculées par rapport à la simulation de référence :
+
+$$
+\varepsilon_r =
+\frac{|X-X_{\mathrm{ref}}|}
+{|X_{\mathrm{ref}}|}\times 100
+$$
+
+Pour le pas d'intégration le plus grand, `max_step = 0.002 s`, les erreurs relatives restent extrêmement faibles :
+
+- Compression maximale de l'amortisseur : $3.68\times10^{-11}\%$.
+- Compression maximale du pneu : $2.92\times10^{-8}\%$.
+- Force maximale de l'amortisseur : $3.42\times10^{-8}\%$.
+- Force maximale du pneu : $2.92\times10^{-8}\%$.
+- Accélération maximale de la masse suspendue : $4.93\times10^{-8}\%$.
+- Accélération maximale de la masse non suspendue : $1.36\times10^{-6}\%$.
+
+Ces erreurs sont négligeables à l'échelle des grandeurs étudiées.
+
+#### Conclusion
+
+Les résultats montrent une excellente stabilité numérique lorsque le pas d'intégration maximal est progressivement réduit.
+
+Les compressions, les forces et les accélérations maximales restent pratiquement identiques pour les six simulations.
+
+On peut donc considérer que le pas d'intégration `max_step = 0.001 s`, utilisé dans la simulation principale, fournit une précision numérique largement suffisante pour l'étude du modèle à 2 degrés de liberté.
+
+La convergence numérique du modèle est ainsi validée.
+
+#### Fichiers générés
+
+Les résultats de cette validation sont enregistrés dans le dossier `results/` :
+
+- `validation_A_convergence_results.csv`
+- `validation_A_convergence_compressions.png`
+- `validation_A_convergence_forces.png`
+- `validation_A_convergence_errors.png`
+
+### 10.2. Validation B – Vérification de l'équilibre statique
+
+**Objectif :**
+
+Vérifier que les positions finales obtenues numériquement sont cohérentes avec les positions théoriques d'équilibre statique.
+
+Les compressions théoriques sont calculées à partir des relations suivantes :
+
+$$
+\Delta z_{s,eq}=\frac{m_sg}{k_s}
+$$
+
+$$
+z_{u,eq}=\frac{(m_s+m_u)g}{k_t}
+$$
+
+$$
+z_{s,eq}=z_{u,eq}+\Delta z_{s,eq}
+$$
+
+**Résultats obtenus :**
+
+| Grandeur | Théorique (m) | Numérique (m) | Erreur relative (%) |
+|---|---:|---:|---:|
+| Compression de l'amortisseur | 0.14286118 | 0.14285967 | 0.001056 |
+| Compression du pneu | 0.01661477 | 0.01661802 | 0.019555 |
+| Position de la masse suspendue | 0.15947595 | 0.15947769 | 0.001091 |
+| Position de la masse non suspendue | 0.01661477 | 0.01661802 | 0.019555 |
+
+Les vitesses et accélérations moyennes sur la dernière partie de la simulation sont également proches de zéro.
+
+| Grandeur | Valeur moyenne finale |
+|---|---:|
+| Vitesse de la masse suspendue | $1.80617\times10^{-4}$ m/s |
+| Vitesse de la masse non suspendue | $1.21567\times10^{-5}$ m/s |
+| Accélération de la masse suspendue | $1.96516\times10^{-3}$ m/s² |
+| Accélération de la masse non suspendue | $1.35032\times10^{-4}$ m/s² |
+
+**Conclusion :**
+
+Les erreurs relatives sont inférieures à 0.02 %. Les résultats numériques sont donc cohérents avec les positions théoriques d'équilibre statique.
+
+### 10.3. Validation C – Bilan énergétique
+
+**Objectif :**
+
+Vérifier la conservation de l'énergie en tenant compte du travail de la gravité et de la dissipation visqueuse.
+
+L'énergie cinétique totale du système est :
+
+$$
+E_c=\frac{1}{2}m_s\dot z_s^2+\frac{1}{2}m_u\dot z_u^2
+$$
+
+L'énergie potentielle élastique totale est :
+
+$$
+E_e=\frac{1}{2}k_s(z_s-z_u)^2+\frac{1}{2}k_t\max(z_u,0)^2
+$$
+
+Le travail de la gravité est calculé par intégration :
+
+$$
+W_g(t)=\int_0^t
+\left(m_sg\dot z_s+m_ug\dot z_u\right)dt
+$$
+
+L'énergie dissipée par les amortissements visqueux est :
+
+$$
+E_d(t)=\int_0^t
+\left[
+c_s(\dot z_s-\dot z_u)^2+
+c_t\dot z_u^2\,\mathbf{1}_{z_u>0}
+\right]dt
+$$
+
+où $\mathbf{1}_{z_u>0}$ représente une fonction indicatrice qui vaut 1 lorsque le pneu est en contact avec le sol et 0 dans le cas contraire.
+
+Le bilan énergétique s'écrit :
+
+$$
+E(t)-E(0)=W_g(t)-E_d(t)
+$$
+
+avec :
+
+$$
+E(t)=E_c(t)+E_e(t)
+$$
+
+Le résidu énergétique est défini par :
+
+$$
+R(t)=E(t)-E(0)-W_g(t)+E_d(t)
+$$
+
+**Résultats obtenus :**
+
+| Grandeur | Résultat | Unité |
+|---|---:|---|
+| Énergie cinétique initiale | 3246.572500 | J |
+| Énergie élastique initiale | 0 | J |
+| Énergie cinétique finale | 0 | J |
+| Énergie élastique finale | 533.307544 | J |
+| Travail final de la gravité | 1066.526044 | J |
+| Énergie totale dissipée | 3779.792400 | J |
+| Résidu énergétique maximal | 0.0450322 | J |
+| Erreur relative maximale | 0.00138707 | % |
+
+**Conclusion :**
+
+L'erreur relative maximale est d'environ 0.0014 %. Le bilan énergétique est donc très bien respecté.
+
+Le faible résidu observé provient des erreurs numériques liées à la résolution des équations différentielles et à l'intégration temporelle.
+
+### 10.4. Validation D – Analyse de sensibilité paramétrique
+
+**Objectif :**
+
+Étudier l'influence des paramètres mécaniques et des conditions initiales sur la réponse dynamique du train d'atterrissage.
+
+Les paramètres étudiés sont :
+
+- La raideur de l'amortisseur $k_s$.
+- Le coefficient d'amortissement $c_s$.
+- La raideur du pneu $k_t$.
+- La vitesse verticale initiale $v_0$.
+
+Chaque paramètre est modifié indépendamment, tandis que les autres paramètres sont conservés à leurs valeurs de référence.
+
+Les grandeurs analysées sont :
+
+- La compression maximale de l'amortisseur.
+- La compression maximale du pneu.
+- La force maximale de l'amortisseur.
+- La force maximale du pneu.
+- Les accélérations maximales des deux masses.
+
+Les résultats permettront d'identifier les paramètres ayant la plus grande influence sur le comportement dynamique du système.
+
+*Les résultats quantitatifs de cette validation seront ajoutés après l'exécution des simulations paramétriques.*
+
+## 11. Limites du modèle
+
+Le modèle à 2 DDL permet de représenter plus précisément le comportement vertical du train d'atterrissage qu'un modèle à 1 DDL.
+
+Cependant, certaines simplifications restent présentes :
+
+- L'amortisseur réel est remplacé par un modèle linéaire.
+- Le comportement du gaz et du fluide hydraulique n'est pas modélisé explicitement.
+- Les mouvements horizontaux et latéraux sont négligés.
+- La géométrie réelle du train d'atterrissage n'est pas prise en compte.
+- Les effets de la structure flexible de l'avion sont ignorés.
+- Le comportement du pneu est représenté par une loi linéaire simplifiée.
+
+Ces hypothèses permettent de limiter la complexité du modèle tout en conservant les principaux phénomènes physiques du système.
+
+## 12. Améliorations possibles
+
+Les améliorations envisagées pour la suite du projet sont :
+
+- Réaliser une analyse de sensibilité paramétrique complète.
+- Comparer les résultats du modèle à 1 DDL et du modèle à 2 DDL.
+- Introduire un amortisseur non linéaire.
+- Étudier l'influence de différents profils de vitesse d'impact.
+- Comparer les résultats à des données expérimentales ou à des simulations de référence.
+- Développer un modèle plus détaillé du train d'atterrissage.
+
+## 13. Organisation du projet
+
+```text
+Aircraft-Landing-Gear-Dynamics/
+│
+├── landing_impact_model/
+│   ├── landing_gear_1dof.py
+│   ├── README.md
+│   └── results/
+│
+├── landing_2dof/
+│   ├── landing_gear_2dof.py
+│   ├── README.md
+│   └── results/
+│
+└── README.md
+```
+
+## 14. État d'avancement
+
+| Étape | Description | État |
+|---|---|---|
+| 1 | Développement du modèle à 1 DDL | Terminé |
+| 2 | Validation du modèle à 1 DDL | Terminé |
+| 3 | Développement du modèle à 2 DDL | Terminé |
+| 4 | Validation A – Convergence numérique | À compléter |
+| 5 | Validation B – Équilibre statique | Terminé |
+| 6 | Validation C – Bilan énergétique | Terminé |
+| 7 | Validation D – Analyse de sensibilité | À réaliser |
+| 8 | Comparaison entre les modèles 1 DDL et 2 DDL | À réaliser |
+
+---
+
+**Projet réalisé dans le cadre d'une étude de modélisation et de simulation dynamique d'un train d'atterrissage d'avion.**
