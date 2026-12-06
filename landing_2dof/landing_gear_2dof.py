@@ -15,11 +15,36 @@ Convention :
 """
 
 from pathlib import Path
-
+import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
+
+# ============================================================
+# ORGANISATION DES DOSSIERS DE RESULTATS
+# ============================================================
+
+DOSSIER_SCRIPT = Path(__file__).resolve().parent
+
+dossier_resultats = DOSSIER_SCRIPT / "results"
+
+dossier_validation_A = dossier_resultats / "validation_A_convergence"
+dossier_validation_B = dossier_resultats / "validation_B_equilibre_statique"
+dossier_validation_C = dossier_resultats / "validation_C_bilan_energetique"
+dossier_validation_D = dossier_resultats / "validation_D_sensibilite"
+
+# Creation automatique des dossiers
+for dossier in (
+    dossier_resultats,
+    dossier_validation_A,
+    dossier_validation_B,
+    dossier_validation_C,
+    dossier_validation_D
+):
+    dossier.mkdir(parents=True, exist_ok=True)
+
+print("Dossiers de resultats initialises.")
 
 # 1. PARAMETRES DU MODELE
 
@@ -271,7 +296,7 @@ plt.tight_layout()
 plt.savefig(
     dossier_resultats / "vitesses_2dof.png",
     dpi=300
-)
+) 
 
 
 # 9.3 Accelerations
@@ -343,7 +368,6 @@ plt.show()
 
 print("\nLes resultats ont ete enregistres dans le dossier results.")
 
-
 # ============================================================
 # VALIDATION A - CONVERGENCE NUMERIQUE
 # Aircraft Landing Gear Dynamics - 2 DDL
@@ -367,7 +391,7 @@ max_step_values = [
 # Le dernier pas est utilise comme reference
 max_step_reference = max_step_values[-1]
 
-# Tolérances identiques pour toutes les simulations
+# Tolerances identiques pour toutes les simulations
 rtol_validation = 1e-8
 atol_validation = 1e-10
 
@@ -578,13 +602,13 @@ print(
 # 7. EXPORTATION CSV
 
 df_convergence.to_csv(
-    dossier_resultats / "validation_A_convergence_results.csv",
+    dossier_validation_A / "validation_A_convergence_results.csv",
     index=False
 )
 
 print(
-    "\nFichier CSV enregistre : "
-    "validation_A_convergence_results.csv"
+    f"\nFichier CSV enregistre : "
+    f"{dossier_validation_A / 'validation_A_convergence_results.csv'}"
 )
 
 
@@ -627,7 +651,7 @@ plt.legend()
 plt.tight_layout()
 
 plt.savefig(
-    dossier_resultats / "validation_A_convergence_compressions.png",
+    dossier_validation_A / "validation_A_convergence_compressions.png",
     dpi=300
 )
 
@@ -671,7 +695,7 @@ plt.legend()
 plt.tight_layout()
 
 plt.savefig(
-    dossier_resultats / "validation_A_convergence_forces.png",
+    dossier_validation_A / "validation_A_convergence_forces.png",
     dpi=300
 )
 
@@ -705,7 +729,7 @@ plt.legend()
 plt.tight_layout()
 
 plt.savefig(
-    dossier_resultats / "validation_A_convergence_errors.png",
+    dossier_validation_A / "validation_A_convergence_errors.png",
     dpi=300
 )
 
@@ -717,7 +741,7 @@ print("=" * 70)
 
 print(
     "Les resultats et les graphiques ont ete "
-    "enregistres dans le dossier results."
+    f"enregistres dans le dossier {dossier_validation_A}."
 )
 
 
@@ -744,7 +768,6 @@ position_s_theorique = (
     compression_pneu_theorique
     + compression_amortisseur_theorique
 )
-
 position_u_theorique = compression_pneu_theorique
 
 
@@ -925,7 +948,7 @@ resultats_validation = pd.DataFrame({
 
 
 resultats_validation.to_csv(
-    dossier_resultats / "validation_B_equilibre_statique.csv",
+    dossier_validation_B / "validation_B_equilibre_statique.csv",
     index=False
 )
 
@@ -966,14 +989,15 @@ plt.legend()
 plt.tight_layout()
 
 plt.savefig(
-    dossier_resultats / "validation_B_equilibre_statique.png",
+    dossier_validation_B / "validation_B_equilibre_statique.png",
     dpi=300
 )
 
 plt.show()
 
 print("\nValidation B terminee.")
-print("Les fichiers de validation ont ete enregistres dans results/")
+print(f"Les fichiers de validation ont ete enregistres dans {dossier_validation_B}.")
+
 
 # ============================================================
 # VALIDATION C - VERIFICATION DU BILAN ENERGETIQUE
@@ -1057,7 +1081,7 @@ df_energy = pd.DataFrame({
 })
 
 df_energy.to_csv(
-    dossier_resultats / "validation_C_energy_balance.csv",
+    dossier_validation_C / "validation_C_energy_balance.csv",
     index=False
 )
 
@@ -1076,7 +1100,7 @@ plt.title("Validation C - Evolution des energies")
 plt.grid(True)
 plt.legend()
 plt.tight_layout()
-plt.savefig(dossier_resultats / "validation_C_energy_evolution.png", dpi=300)
+plt.savefig(dossier_validation_C / "validation_C_energy_evolution.png", dpi=300)
 
 # 9. Graphique du residu energetique
 plt.figure(figsize=(10, 5))
@@ -1089,8 +1113,328 @@ plt.title("Validation C - Residuel du bilan energetique")
 plt.grid(True)
 plt.legend()
 plt.tight_layout()
-plt.savefig(dossier_resultats / "validation_C_energy_residual.png", dpi=300)
+plt.savefig(dossier_validation_C / "validation_C_energy_residual.png", dpi=300)
 
 plt.show()
 
-print("\nLes resultats de la Validation C ont ete enregistres.")
+print("\nValidation C terminee.")
+print(f"Les fichiers de validation ont ete enregistres dans {dossier_validation_C}.")
+# ============================================================
+# VALIDATION D - ETUDE DE SENSIBILITE PARAMETRIQUE
+# Aircraft Landing Gear Dynamics - 2 DDL
+# ============================================================
+
+print("\n" + "=" * 70)
+print("VALIDATION D - ETUDE DE SENSIBILITE PARAMETRIQUE")
+print("=" * 70)
+
+# ------------------------------------------------------------
+# 1. PARAMETRES DE REFERENCE
+# ------------------------------------------------------------
+
+parametres_base = {
+    "ms": ms,
+    "mu": mu,
+    "ks": ks,
+    "cs": cs,
+    "kt": kt,
+    "v0": v0
+}
+
+# Facteurs de variation par rapport aux valeurs de reference
+facteurs_variation = [0.70, 0.85, 1.00, 1.15, 1.30]
+
+# ------------------------------------------------------------
+# 2. FONCTION DE SIMULATION POUR UN JEU DE PARAMETRES
+# ------------------------------------------------------------
+
+def simuler_sensibilite(parametres):
+
+    ms_test = parametres["ms"]
+    mu_test = parametres["mu"]
+    ks_test = parametres["ks"]
+    cs_test = parametres["cs"]
+    kt_test = parametres["kt"]
+    v0_test = parametres["v0"]
+
+    # Conditions initiales
+    y0_test = [0.0, v0_test, 0.0, v0_test]
+
+    # Equations differentielles du modele 2 DDL
+    def equations_test(t, y):
+
+        zs, vs, zu, vu = y
+
+        Fs = ks_test * (zs - zu) + cs_test * (vs - vu)
+
+        if zu > 0:
+            Ft = max(0.0, kt_test * zu + ct * vu)
+        else:
+            Ft = 0.0
+
+        azs = g - Fs / ms_test
+        azu = g + (Fs - Ft) / mu_test
+
+        return [vs, azs, vu, azu]
+
+    # Resolution numerique
+    solution = solve_ivp(
+        equations_test,
+        [0, t_fin],
+        y0_test,
+        method="RK45",
+        t_eval=t_eval,
+        max_step=0.001,
+        rtol=1e-8,
+        atol=1e-10
+    )
+
+    if not solution.success:
+        raise RuntimeError(
+            "Echec de la simulation : " + solution.message
+        )
+
+    # Recuperation des variables
+    zs = solution.y[0]
+    vs = solution.y[1]
+    zu = solution.y[2]
+    vu = solution.y[3]
+
+    # Calcul des forces
+    Fs = ks_test * (zs - zu) + cs_test * (vs - vu)
+
+    Ft = np.where(
+        zu > 0,
+        np.maximum(0.0, kt_test * zu + ct * vu),
+        0.0
+    )
+
+    # Calcul des accelerations
+    azs = g - Fs / ms_test
+    azu = g + (Fs - Ft) / mu_test
+
+    # Indicateurs de performance
+    resultats = {
+        "compression_amortisseur_m": np.max(zs - zu),
+        "compression_pneu_m": np.max(zu),
+        "force_amortisseur_N": np.max(np.abs(Fs)),
+        "force_pneu_N": np.max(Ft),
+        "acceleration_s_m_s2": np.max(np.abs(azs)),
+        "acceleration_u_m_s2": np.max(np.abs(azu))
+    }
+
+    return resultats
+
+
+# ------------------------------------------------------------
+# 3. SIMULATION DE REFERENCE
+# ------------------------------------------------------------
+
+print("\nCalcul de la simulation de reference...")
+
+resultats_reference = simuler_sensibilite(parametres_base)
+
+print("\nResultats de reference :")
+
+for nom, valeur in resultats_reference.items():
+    print(f"{nom} : {valeur:.8f}")
+
+
+# ------------------------------------------------------------
+# 4. ETUDE DE SENSIBILITE PARAMETRE PAR PARAMETRE
+# ------------------------------------------------------------
+
+noms_parametres = {
+    "ks": "Raideur de l'amortisseur",
+    "cs": "Coefficient d'amortissement",
+    "kt": "Raideur du pneu",
+    "ms": "Masse suspendue",
+    "mu": "Masse non suspendue",
+    "v0": "Vitesse initiale"
+}
+
+noms_indicateurs = {
+    "compression_amortisseur_m": "Compression amortisseur",
+    "compression_pneu_m": "Compression pneu",
+    "force_amortisseur_N": "Force amortisseur",
+    "force_pneu_N": "Force pneu",
+    "acceleration_s_m_s2": "Acceleration masse suspendue",
+    "acceleration_u_m_s2": "Acceleration masse non suspendue"
+}
+
+resultats_sensibilite = []
+
+for nom_parametre, valeur_base in parametres_base.items():
+
+    print("\n" + "-" * 65)
+    print("Parametre etudie :", noms_parametres[nom_parametre])
+    print("-" * 65)
+
+    for facteur in facteurs_variation:
+
+        valeur_test = valeur_base * facteur
+
+        # Copie des parametres de reference
+        parametres_test = parametres_base.copy()
+
+        # Modification d'un seul parametre
+        parametres_test[nom_parametre] = valeur_test
+
+        # Simulation
+        resultats = simuler_sensibilite(parametres_test)
+
+        ligne = {
+            "parametre": nom_parametre,
+            "nom_parametre": noms_parametres[nom_parametre],
+            "facteur_variation": facteur,
+            "variation_parametre_pourcent": (facteur - 1) * 100,
+            "valeur_parametre": valeur_test
+        }
+
+        # Calcul de la variation des indicateurs
+        for nom_indicateur, valeur in resultats.items():
+
+            valeur_reference = resultats_reference[nom_indicateur]
+
+            variation = (
+                (valeur - valeur_reference)
+                / abs(valeur_reference)
+                * 100
+            )
+
+            ligne[nom_indicateur] = valeur
+            ligne["variation_" + nom_indicateur] = variation
+
+        resultats_sensibilite.append(ligne)
+
+        print(
+            f"Variation : {(facteur - 1) * 100:+.0f}% | "
+            f"Valeur : {valeur_test:.4f}"
+        )
+
+
+# ------------------------------------------------------------
+# 5. EXPORTATION DES RESULTATS CSV
+# ------------------------------------------------------------
+
+df_sensibilite = pd.DataFrame(resultats_sensibilite)
+
+fichier_csv = dossier_validation_D / "validation_D_sensibilite_results.csv"
+
+df_sensibilite.to_csv(
+    fichier_csv,
+    index=False,
+    sep=";",
+    decimal=","
+)
+
+print("\nFichier CSV enregistre :", fichier_csv)
+
+
+# ------------------------------------------------------------
+# 6. AFFICHAGE DES RESULTATS
+# ------------------------------------------------------------
+
+print("\n" + "=" * 70)
+print("TABLEAU DES RESULTATS DE SENSIBILITE")
+print("=" * 70)
+
+colonnes_affichage = [
+    "parametre",
+    "variation_parametre_pourcent",
+    "compression_amortisseur_m",
+    "compression_pneu_m",
+    "force_amortisseur_N",
+    "force_pneu_N",
+    "acceleration_s_m_s2",
+    "acceleration_u_m_s2"
+]
+
+print(
+    df_sensibilite[colonnes_affichage].to_string(
+        index=False,
+        float_format=lambda x: f"{x:.6f}"
+    )
+)
+
+
+# ------------------------------------------------------------
+# 7. GRAPHIQUES DE SENSIBILITE
+# ------------------------------------------------------------
+
+indicateurs_variation = [
+    "variation_compression_amortisseur_m",
+    "variation_compression_pneu_m",
+    "variation_force_amortisseur_N",
+    "variation_force_pneu_N",
+    "variation_acceleration_s_m_s2",
+    "variation_acceleration_u_m_s2"
+]
+
+couleurs_legendes = [
+    "Compression amortisseur",
+    "Compression pneu",
+    "Force amortisseur",
+    "Force pneu",
+    "Acceleration masse suspendue",
+    "Acceleration masse non suspendue"
+]
+
+for nom_parametre in parametres_base.keys():
+
+    donnees = df_sensibilite[
+        df_sensibilite["parametre"] == nom_parametre
+    ]
+
+    plt.figure(figsize=(10, 6))
+
+    for colonne, legende in zip(
+        indicateurs_variation,
+        couleurs_legendes
+    ):
+
+        plt.plot(
+            donnees["variation_parametre_pourcent"],
+            donnees[colonne],
+            marker="o",
+            linewidth=1.8,
+            label=legende
+        )
+
+    plt.axhline(0, linestyle="--", linewidth=1)
+
+    plt.xlabel("Variation du parametre (%)")
+    plt.ylabel("Variation de l'indicateur (%)")
+
+    plt.title(
+        "Sensibilite du modele au parametre : "
+        + noms_parametres[nom_parametre]
+    )
+
+    plt.grid(True, alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+
+    nom_fichier = (
+        "validation_D_sensibilite_" + nom_parametre + ".png"
+    )
+
+    plt.savefig(
+        dossier_validation_D / nom_fichier,
+        dpi=300
+    )
+
+    plt.close()
+
+
+# ------------------------------------------------------------
+# 8. CONCLUSION
+# ------------------------------------------------------------
+
+print("\n" + "=" * 70)
+print("VALIDATION D TERMINEE")
+print("=" * 70)
+
+print(f"Les resultats ont ete enregistres dans le dossier {dossier_validation_D}.")
+print("Six etudes de sensibilite ont ete realisees.")
+print("Six graphiques ont ete generes.")

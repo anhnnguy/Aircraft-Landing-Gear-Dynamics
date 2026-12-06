@@ -342,7 +342,7 @@ La convergence numérique du modèle est ainsi validée.
 
 #### Fichiers générés
 
-Les résultats de cette validation sont enregistrés dans le dossier `results/` :
+Les résultats de cette validation sont enregistrés dans le dossier `results/validation_A_convergence` :
 
 - `validation_A_convergence_results.csv`
 - `validation_A_convergence_compressions.png`
@@ -467,30 +467,136 @@ Le faible résidu observé provient des erreurs numériques liées à la résolu
 
 ### 10.4. Validation D – Analyse de sensibilité paramétrique
 
-**Objectif :**
+#### Objectif
 
-Étudier l'influence des paramètres mécaniques et des conditions initiales sur la réponse dynamique du train d'atterrissage.
+L'objectif de cette étude est d'analyser l'influence des principaux paramètres physiques sur le comportement dynamique du système d'atterrissage à 2 degrés de liberté.
 
-Les paramètres étudiés sont :
+Une étude de sensibilité univariée est réalisée : un seul paramètre est modifié à la fois, tandis que les autres paramètres sont maintenus à leurs valeurs de référence.
 
-- La raideur de l'amortisseur $k_s$.
-- Le coefficient d'amortissement $c_s$.
-- La raideur du pneu $k_t$.
-- La vitesse verticale initiale $v_0$.
+Six paramètres sont étudiés :
 
-Chaque paramètre est modifié indépendamment, tandis que les autres paramètres sont conservés à leurs valeurs de référence.
+- Masse suspendue $m_s$.
+- Masse non suspendue $m_u$.
+- Raideur de l'amortisseur $k_s$.
+- Coefficient d'amortissement $c_s$.
+- Raideur du pneu $k_t$.
+- Vitesse initiale $v_0$.
 
-Les grandeurs analysées sont :
+Pour chaque paramètre, cinq valeurs sont considérées : 70 %, 85 %, 100 %, 115 % et 130 % de sa valeur nominale.
 
-- La compression maximale de l'amortisseur.
-- La compression maximale du pneu.
-- La force maximale de l'amortisseur.
-- La force maximale du pneu.
-- Les accélérations maximales des deux masses.
+#### Indicateurs étudiés
 
-Les résultats permettront d'identifier les paramètres ayant la plus grande influence sur le comportement dynamique du système.
+Les grandeurs suivantes sont analysées :
 
-*Les résultats quantitatifs de cette validation seront ajoutés après l'exécution des simulations paramétriques.*
+- Compression maximale de l'amortisseur.
+- Compression maximale du pneu.
+- Force maximale de l'amortisseur.
+- Force maximale du pneu.
+- Accélération maximale de la masse suspendue.
+- Accélération maximale de la masse non suspendue.
+
+La variation relative de chaque indicateur est calculée par rapport au cas de référence :
+
+$$
+\Delta X(\%) =
+\frac{X-X_{\mathrm{ref}}}
+{|X_{\mathrm{ref}}|}\times 100
+$$
+
+#### Résultats et analyse
+
+**1. Influence de la masse suspendue $m_s$**
+
+L'augmentation de la masse suspendue entraîne une augmentation de la compression maximale de l'amortisseur et des forces transmises dans le système.
+
+Pour une augmentation de 30 % de $m_s$ :
+
+- La compression de l'amortisseur augmente de 27,69 %.
+- La force maximale de l'amortisseur augmente de 8,46 %.
+- L'accélération maximale de la masse suspendue diminue de 23,87 %.
+
+Ces résultats montrent que la masse suspendue influence fortement la réponse dynamique du système.
+
+**2. Influence de la masse non suspendue $m_u$**
+
+La variation de la masse non suspendue produit des effets relativement faibles sur les compressions et les forces.
+
+Pour une augmentation de 30 % :
+
+- La compression de l'amortisseur augmente d'environ 0,06 %.
+- La compression du pneu augmente de 1,05 %.
+- L'accélération maximale de la masse non suspendue diminue de 3,31 %.
+
+Dans la plage étudiée, son influence sur les indicateurs globaux reste limitée.
+
+**3. Influence de la raideur de l'amortisseur $k_s$**
+
+Lorsque la raideur de l'amortisseur augmente de 30 % :
+
+- La compression maximale de l'amortisseur diminue de 8,85 %.
+- La force maximale de l'amortisseur augmente de 4,08 %.
+- L'accélération maximale de la masse suspendue augmente de 5,88 %.
+
+Un amortisseur plus rigide limite donc son déplacement relatif, mais transmet des efforts plus importants.
+
+**4. Influence du coefficient d'amortissement $c_s$**
+
+Le coefficient d'amortissement présente une influence importante sur la réponse dynamique.
+
+Pour une augmentation de 30 % :
+
+- La compression maximale de l'amortisseur diminue de 13,21 %.
+- La force maximale de l'amortisseur augmente de 14,98 %.
+- L'accélération maximale de la masse suspendue augmente de 21,59 %.
+- L'accélération maximale de la masse non suspendue diminue de 18,69 %.
+
+Une augmentation de l'amortissement limite le mouvement relatif entre les deux masses, mais peut entraîner une transmission plus importante des efforts.
+
+**5. Influence de la raideur du pneu $k_t$**
+
+Lorsque la raideur du pneu augmente de 30 % :
+
+- La compression maximale du pneu diminue de 22,36 %.
+- L'accélération maximale de la masse non suspendue augmente de 26,94 %.
+- La compression maximale de l'amortisseur diminue de 1,62 %.
+
+Un pneu plus rigide réduit sa déformation, mais transmet davantage les sollicitations dynamiques à la masse non suspendue.
+
+**6. Influence de la vitesse initiale $v_0$**
+
+La vitesse initiale constitue un paramètre particulièrement important pour le comportement à l'impact.
+
+Pour une augmentation de 30 % :
+
+- La compression maximale de l'amortisseur augmente de 20,16 %.
+- La compression maximale du pneu augmente de 26,29 %.
+- La force maximale de l'amortisseur augmente de 26,30 %.
+- L'accélération maximale de la masse suspendue augmente de 37,89 %.
+- L'accélération maximale de la masse non suspendue augmente de 31,79 %.
+
+Une vitesse d'impact plus élevée entraîne donc des sollicitations mécaniques plus importantes.
+
+#### Conclusion
+
+L'étude de sensibilité met en évidence l'influence significative de plusieurs paramètres sur le comportement dynamique du train d'atterrissage.
+
+La vitesse initiale et le coefficient d'amortissement ont notamment un effet important sur les forces et les accélérations. La raideur du pneu influence fortement sa compression et l'accélération de la masse non suspendue.
+
+Ces résultats montrent l'importance du choix des paramètres de conception pour obtenir un compromis entre la limitation des déplacements, l'absorption de l'énergie d'impact et la réduction des accélérations transmises à la structure de l'avion.
+
+Cette étude constitue une première analyse paramétrique. Les interactions entre plusieurs paramètres simultanément modifiés ne sont pas prises en compte.
+
+#### Fichiers générés
+
+Les résultats sont enregistrés dans le dossier `results/validation_D_sensiblite` :
+
+- `validation_D_sensibilite_results.csv`
+- `validation_D_sensibilite_ms.png`
+- `validation_D_sensibilite_mu.png`
+- `validation_D_sensibilite_ks.png`
+- `validation_D_sensibilite_cs.png`
+- `validation_D_sensibilite_kt.png`
+- `validation_D_sensibilite_v0.png`
 
 ## 11. Limites du modèle
 
