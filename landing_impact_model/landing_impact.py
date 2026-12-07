@@ -155,10 +155,8 @@ print(f"Maximum contact force       : {max_contact_force / 1000:.3f} kN")
 print(f"Maximum |acceleration|      : {max_abs_acceleration:.3f} m/s^2")
 print(f"Outputs saved in            : {OUTPUT_DIR}")
 
-
-# ============================================================
 # ENERGY BALANCE VERIFICATION
-# ============================================================
+
 # l'energie mécanique
 E_cinetique = 0.5 * m * vz**2 # l'energie cinetique
 E_potentielle = m * g * (z - z0) # l'energie potentielle
