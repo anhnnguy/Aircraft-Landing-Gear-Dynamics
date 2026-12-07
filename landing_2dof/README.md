@@ -649,7 +649,7 @@ Aircraft-Landing-Gear-Dynamics/
 | 1 | Développement du modèle à 1 DDL | Terminé |
 | 2 | Validation du modèle à 1 DDL | Terminé |
 | 3 | Développement du modèle à 2 DDL | Terminé |
-| 4 | Validation A – Convergence numérique | À compléter |
+| 4 | Validation A – Convergence numérique | Terminé |
 | 5 | Validation B – Équilibre statique | Terminé |
 | 6 | Validation C – Bilan énergétique | Terminé |
 | 7 | Validation D – Analyse de sensibilité | À réaliser |
