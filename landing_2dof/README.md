@@ -598,6 +598,113 @@ Les résultats sont enregistrés dans le dossier `results/validation_D_sensiblit
 - `validation_D_sensibilite_kt.png`
 - `validation_D_sensibilite_v0.png`
 
+### 10.5 Validation E — Comparaison des modèles à 1 DDL et à 2 DDL
+
+#### 1. Objectif
+
+Cette deuxième comparaison consiste à étudier les réponses dynamiques des modèles à 1 DDL et à 2 DDL en imposant une masse totale identique.
+
+La masse du modèle à 1 DDL est fixée à :
+
+$$
+m_{1DDL}=698\ \text{kg}
+$$
+
+Pour le modèle à 2 DDL, la masse totale est :
+
+$$
+m_{\text{total}}=m_s+m_u=680+18=698\ \text{kg}
+$$
+
+Les deux modèles ont donc la même masse totale. Cette configuration permet d'étudier l'influence de la répartition des masses et de la prise en compte du pneumatique sur la réponse dynamique.
+
+#### 2. Résultats de simulation
+
+| Grandeur physique | Modèle à 1 DDL | Modèle à 2 DDL |
+|:---|---:|---:|
+| Masse totale (kg) | 698 | 698 |
+| Déplacement maximal (m) | 0.251452 | 0.294914* |
+| Force de contact maximale (N) | 22367.33 | 22124.81 |
+| Accélération maximale absolue (m/s²) | 22.2349 | 22.2508 |
+
+*Pour le modèle à 2 DDL, cette valeur correspond à la position maximale de la masse suspendue et non à la compression relative de l'amortisseur.*
+
+Autres résultats du modèle à 2 DDL :
+
+| Grandeur physique | Valeur |
+|:---|---:|
+| Position maximale de la masse non suspendue (m) | 0.053701 |
+| Compression maximale de l'amortisseur (m) | 0.263268 |
+| Force maximale absolue de l'amortisseur (N) | 21799.32 |
+| Force maximale du pneumatique (N) | 22124.81 |
+
+#### 3. Analyse comparative
+
+**a) Accélération maximale**
+
+L'accélération maximale absolue du modèle à 1 DDL est de 22.2349 m/s², tandis que celle de la masse suspendue du modèle à 2 DDL est de 22.2508 m/s².
+
+L'écart relatif est calculé par :
+
+$$
+\Delta_a=
+\frac{|22.2508-22.2349|}{22.2349}
+\times100
+\approx0.072\%
+$$
+
+Les deux modèles présentent donc des accélérations maximales très proches pour cette configuration.
+
+**b) Force de contact au sol**
+
+La force de contact maximale du modèle à 1 DDL est de 22367.33 N, tandis que la force maximale du pneumatique dans le modèle à 2 DDL est de 22124.81 N.
+
+L'écart relatif est :
+
+$$
+\Delta_F=
+\frac{|22124.81-22367.33|}{22367.33}
+\times100
+\approx1.084\%
+$$
+
+Les forces maximales de contact au sol présentent donc un écart limité.
+
+**c) Déplacements et compression de l'amortisseur**
+
+Le déplacement maximal du modèle à 1 DDL est de 0.251452 m, tandis que la position maximale de la masse suspendue du modèle à 2 DDL atteint 0.294914 m.
+
+L'écart relatif entre ces deux valeurs est d'environ :
+
+$$
+\Delta_z=
+\frac{|0.294914-0.251452|}{0.251452}
+\times100
+\approx17.284\%
+$$
+
+Cependant, ces deux grandeurs ne représentent pas exactement le même déplacement physique. Dans le modèle à 2 DDL, le déplacement de la masse suspendue est noté $z_s$, tandis que la compression relative de l'amortisseur est définie par :
+
+$$
+z_{\text{amortisseur}}=z_s-z_u
+$$
+
+La compression maximale de l'amortisseur obtenue est de 0.263268 m.
+
+Le modèle à 2 DDL permet ainsi de distinguer le mouvement de la masse suspendue, celui de la masse non suspendue et la déformation relative de l'amortisseur.
+
+#### 4. Conclusion
+
+Cette comparaison à masse totale identique montre que les deux modèles présentent des résultats très proches concernant l'accélération maximale absolue et la force maximale de contact au sol. Les écarts relatifs sont respectivement d'environ 0.072 % et 1.084 %.
+
+En revanche, les déplacements présentent des différences plus importantes. Cette différence s'explique notamment par la structure des modèles : le modèle à 1 DDL représente le système par une seule masse équivalente, tandis que le modèle à 2 DDL distingue la masse suspendue et la masse non suspendue.
+
+Ainsi, même lorsque la masse totale est identique, la répartition des masses et la prise en compte de la raideur du pneumatique influencent la réponse dynamique du système.
+
+Le modèle à 1 DDL fournit une approximation pertinente de certaines grandeurs globales, notamment l'accélération maximale et la force de contact dans cette configuration. Le modèle à 2 DDL apporte toutefois une description plus détaillée du comportement mécanique du train d'atterrissage.
+
+**Bilan :** cette comparaison met en évidence l'intérêt du modèle à 2 DDL pour étudier séparément les mouvements des deux masses et la compression de l'amortisseur.
+
 ## 11. Limites du modèle
 
 Le modèle à 2 DDL permet de représenter plus précisément le comportement vertical du train d'atterrissage qu'un modèle à 1 DDL.
