@@ -1,0 +1,7 @@
+source,case,mass_kg,sinking_speed_m_s,longitudinal_speed_m_s,max_vertical_load_GC_kN,load_factor,absorption_efficiency_percent
+Liu et al. 2023,A1,13400,3.05,0,215,1.63,65.3
+Liu et al. 2023,A2,13400,3.05,58,210,1.60,67.6
+Liu et al. 2023,A3,13400,3.05,96,212,1.61,68.8
+Liu et al. 2023,T1,13472,3.10,0,,1.69,65.9
+Liu et al. 2023,T2,13472,3.08,58.6,,1.62,67.8
+Liu et al. 2023,T3,13472,3.08,96.5,,1.63,67.4
