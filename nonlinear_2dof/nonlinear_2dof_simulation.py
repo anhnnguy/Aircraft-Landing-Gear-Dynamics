@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from pathlib import Path
-from scipy.integrate import solve_ivp
+from scipy.integrate import solve_ivp, cumulative_trapezoid
 
 # 1. PROJECT CONFIGURATION
 
@@ -177,6 +177,64 @@ def simulate_case(case_name, alpha, beta):
         p["g"] + (Fs - Ft) / p["mu"]
     )
 
+     # ENERGY VALIDATION
+
+    # 1. Kinetic energy
+    E_kinetic = (
+        0.5 * p["ms"] * vs**2
+        + 0.5 * p["mu"] * vu**2
+    )
+
+    # 2. Suspension elastic energy
+    E_suspension = (
+        0.5 * p["k1"] * x**2
+        + 0.25 * p["k3"] * x**4
+    )
+
+    # 3. Tire elastic energy
+    E_tire = (
+        0.5 * p["kt"] * np.maximum(zu, 0.0)**2
+    )
+
+    # 4. Gravitational potential energy
+    E_gravity = (
+        -p["ms"] * p["g"] * zs
+        -p["mu"] * p["g"] * zu
+    )
+
+    # 5. Damping power
+    P_damping = (
+        p["c1"] * v_rel**2
+        + p["c2"] * np.abs(v_rel)**3
+    )
+
+    # 6. Cumulative dissipated energy
+    E_dissipated = cumulative_trapezoid(
+        P_damping,
+        sol.t,
+        initial=0.0
+    )
+
+    # 7. Total mechanical energy + dissipated energy
+    E_total = (
+        E_kinetic
+        + E_suspension
+        + E_tire
+        + E_gravity
+        + E_dissipated
+    )
+
+    # 8. Initial energy
+    E_initial = E_total[0]
+
+    # 9. Energy balance residual
+    E_residual = E_total - E_initial
+
+    # Relative energy error
+    energy_error_percent = (
+        np.abs(E_residual) / E_initial * 100.0
+    )
+
    # Contact status
     tire_contact = (
         p["kt"] * zu + p["ct"] * vu
@@ -204,6 +262,15 @@ def simulate_case(case_name, alpha, beta):
 
         "acc_s_m_s2": acc_s,
         "acc_u_m_s2": acc_u,
+
+        "kinetic_energy_J": E_kinetic,
+        "suspension_energy_J": E_suspension,
+        "tire_energy_J": E_tire,
+        "gravity_energy_J": E_gravity,
+        "dissipated_energy_J": E_dissipated,
+        "total_energy_J": E_total,
+        "energy_residual_J": E_residual,
+        "energy_error_percent": energy_error_percent,
 
         "tire_contact": tire_contact
 
@@ -257,7 +324,13 @@ def calculate_metrics(df, p, case_name, alpha, beta):
         "tire_contact_loss": contact_loss,
 
         "min_suspension_compression_m":
-            compression.min()
+            compression.min(),
+        
+         "max_energy_residual_J":
+            df["energy_residual_J"].abs().max(),
+
+        "max_energy_error_percent":
+            df["energy_error_percent"].max(),
 
     }
 
@@ -440,3 +513,83 @@ print("ALL SIMULATIONS COMPLETED")
 print("===================================")
 
 print(summary.to_string(index=False))
+
+# PARAMETRIC STUDY - SUMMARY PLOTS
+
+# 1. Maximum suspension compression
+plt.figure(figsize=(12, 6))
+plt.bar(
+    summary["case"],
+    summary["max_suspension_compression_m"]
+)
+plt.ylabel("Maximum suspension compression (m)")
+plt.xlabel("Simulation case")
+plt.title("Maximum Suspension Compression")
+plt.xticks(rotation=45, ha="right")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig(
+    FIGURE_DIR / "parametric_suspension_compression.png",
+    dpi=300
+)
+plt.close()
+
+
+# 2. Maximum suspension force
+plt.figure(figsize=(12, 6))
+plt.bar(
+    summary["case"],
+    summary["max_suspension_force_N"]
+)
+plt.ylabel("Maximum suspension force (N)")
+plt.xlabel("Simulation case")
+plt.title("Maximum Suspension Force")
+plt.xticks(rotation=45, ha="right")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig(
+    FIGURE_DIR / "parametric_suspension_force.png",
+    dpi=300
+)
+plt.close()
+
+
+# 3. Maximum sprung-mass acceleration
+plt.figure(figsize=(12, 6))
+plt.bar(
+    summary["case"],
+    summary["max_abs_acc_s_m_s2"]
+)
+plt.ylabel("Maximum absolute acceleration (m/s²)")
+plt.xlabel("Simulation case")
+plt.title("Maximum Sprung-Mass Acceleration")
+plt.xticks(rotation=45, ha="right")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig(
+    FIGURE_DIR / "parametric_sprung_acceleration.png",
+    dpi=300
+)
+plt.close()
+
+
+# 4. Maximum relative energy error
+plt.figure(figsize=(12, 6))
+plt.bar(
+    summary["case"],
+    summary["max_energy_error_percent"]
+)
+plt.ylabel("Maximum energy error (%)")
+plt.xlabel("Simulation case")
+plt.title("Energy Balance Validation")
+plt.xticks(rotation=45, ha="right")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig(
+    FIGURE_DIR / "parametric_energy_error.png",
+    dpi=300
+)
+plt.close()
+
+print("\nPARAMETRIC STUDY PLOTS EXPORTED SUCCESSFULLY")
+
