@@ -160,11 +160,7 @@ The baseline physical parameters are retained from the previous linear 2-DOF mod
 
 The initial state is:
 
-$$
-[z_s,v_s,z_u,v_u]_0
-=
-[0,v_0,0,v_0]
-$$
+$$ [z_s,v_s,z_u,v_u]_0 = [0,v_0,0,v_0] $$
 
 Both masses initially have the same downward velocity.
 
