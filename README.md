@@ -48,9 +48,15 @@ Il permet d'étudier la réponse dynamique du système lors du contact avec le s
 
 La force de contact est représentée par une loi unilatérale :
 
-\[
+La force de contact est représentée par une loi unilatérale :
+
+$$
 F_c = \max(0, k_c z + c_c \dot{z})
-\]
+$$
+
+où le déplacement vertical $z$ est compté positivement vers le bas.
+La force de contact est nulle lorsque le système n'est plus en contact
+avec le sol.
 
 où :
 - \(k_c\) : raideur équivalente du système.
@@ -112,6 +118,8 @@ Le système comprend :
 | Force maximale du pneumatique | 22.125 kN |
 | Accélération maximale de la masse suspendue | 22.251 m/s² |
 | Accélération maximale de la masse non suspendue | 131.185 m/s² |
+| Durée de simulation | 2 s |
+| Nombre de points de calcul | 4001 |
 
 ### 4.3. Modèle non linéaire à 2 DDL
 
@@ -123,7 +131,7 @@ Cette partie permet notamment d'étudier l'influence de différentes configurati
 - La réponse dynamique des masses.
 - Le bilan énergétique du système.
 
-Deux configurations représentatives sont présentées :
+Parmi les dix configurations étudiées, deux cas représentatifs sont présentés ci-dessous : le cas de référence (Case 0) et une configuration combinant plusieurs paramètres renforcés (Case 9).
 
 | Cas | Description | Compression maximale | Force maximale |
 |---|---|---:|---:|
