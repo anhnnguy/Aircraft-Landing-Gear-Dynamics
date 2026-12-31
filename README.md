@@ -1,36 +1,278 @@
-# Projet personnel : Aircraft Landing Gear Dynamics
-Modélisation et simulation dynamique d’un amortisseur de train d’atterrissage d’avion
+# Aircraft Landing Gear Dynamics
 
-## 1. Contexte et mise en situation
-Lors de l’atterrissage d’un avion, le contact entre les roues et la piste entraîne une variation rapide des efforts mécaniques transmis au train d’atterrissage. Le système d’amortissement doit absorber une partie de l’énergie de l’impact afin de limiter les oscillations et de réduire les efforts transmis à la structure de l’avion.
+### Modélisation, simulation dynamique et conception CAO d'un amortisseur de train d'atterrissage d'avion
 
-Les performances de ce système dépendent notamment de la masse supportée, de la raideur équivalente et du coefficient d’amortissement.
+## 1. Présentation du projet
 
-Dans ce projet, on souhaite étudier le comportement dynamique d’un modèle simplifié de train d’atterrissage à l’aide de Python. L’objectif est de comprendre l’influence des différents paramètres mécaniques sur la réponse du système et d’identifier les compromis entre la limitation du déplacement, de l’accélération et des efforts transmis.
+Ce projet porte sur la modélisation, la simulation dynamique et la conception assistée par ordinateur (CAO) d'un système simplifié de train d'atterrissage d'avion.
 
-## 2. Problématique
-Lors de l’atterrissage d’un avion, le système d’amortissement du train d’atterrissage se comprime afin d’absorber l’énergie de l’impact. Comment la raideur équivalente et le coefficient d’amortissement influencent-ils le déplacement, l’accélération et les efforts transmis à la structure de l’avion ?
+L'objectif est d'étudier le comportement dynamique d'un amortisseur lors de la phase d'atterrissage, en analysant notamment les déplacements, les forces transmises et les accélérations du système.
 
-## 3. Hypothèses de modélisation
-Pour simplifier l’étude, on adopte les hypothèses suivantes :
-- Le système est représenté par un modèle mécanique à un degré de liberté.
-- La masse supportée est assimilée à une masse ponctuelle.
-- Le ressort est linéaire et caractérisé par une raideur constante.
-- L’amortisseur est visqueux et caractérisé par un coefficient d’amortissement constant.
-- Les déplacements sont étudiés autour de la position d’équilibre statique.
-- Le mouvement est vertical ; les effets aérodynamiques, la rotation des roues et les non-linéarités du système réel sont négligés.
-- L’étude initiale porte sur la réponse libre du système après une vitesse initiale représentative de l’impact.
+Le projet combine plusieurs approches :
+- Modélisation dynamique à 1 degré de liberté (1 DDL).
+- Modélisation dynamique à 2 degrés de liberté (2 DDL).
+- Développement d'un modèle non linéaire à 2 DDL.
+- Validation numérique et comparaison avec des résultats issus de la littérature scientifique.
+- Conception géométrique d'un train d'atterrissage simplifié sous SolidWorks.
 
-*Ce modèle constitue une première approximation pédagogique. Il ne représente pas intégralement le comportement d’un train d’atterrissage réel, notamment son contact avec la piste et son amortissement oléopneumatique.*
+## 2. Objectifs
 
-## 4. Données numériques
-On considère les valeurs illustratives suivantes :
+Les principaux objectifs sont les suivants :
 
-| Paramètre | Symbole | Valeur |
-| :--- | :---: | :---: |
-| Masse équivalente | $m$ | 100 kg |
-| Raideur du ressort | $k$ | 20 000 N/m |
-| Coefficient d’amortissement de référence | $c$ | 1 500 N·s/m |
-| Déplacement initial | $x(0)$ | 0 m |
-| Vitesse initiale | $\dot{x}(0)$ | 1 m/s |
-| Durée de simulation | $T$ | 2 s |
+- Comprendre le fonctionnement dynamique d'un amortisseur de train d'atterrissage.
+- Développer des modèles mathématiques de complexité croissante.
+- Simuler la réponse du système lors d'un impact à l'atterrissage.
+- Étudier l'influence des paramètres physiques sur le comportement dynamique.
+- Vérifier la cohérence des résultats à travers différentes méthodes de validation.
+- Concevoir une représentation géométrique 3D du train d'atterrissage.
+- Mettre en relation les résultats de simulation avec la conception mécanique.
+
+## 3. Méthodologie générale
+
+Le projet est organisé en plusieurs étapes :
+
+1. Développement du modèle dynamique à 1 DDL.
+2. Extension vers un modèle dynamique à 2 DDL.
+3. Développement d'un modèle non linéaire à 2 DDL.
+4. Réalisation des validations numériques et des comparaisons bibliographiques.
+5. Conception CAO des composants et de l'assemblage du train d'atterrissage.
+6. Documentation et organisation des résultats.
+
+## 4. Modélisation dynamique
+
+### 4.1. Modèle à 1 DDL
+
+Le premier modèle représente le train d'atterrissage par un système masse-ressort-amortisseur.
+
+Il permet d'étudier la réponse dynamique du système lors du contact avec le sol.
+
+La force de contact est représentée par une loi unilatérale :
+
+\[
+F_c = \max(0, k_c z + c_c \dot{z})
+\]
+
+où :
+- \(k_c\) : raideur équivalente du système.
+- \(c_c\) : coefficient d'amortissement.
+- \(z\) : déplacement vertical.
+- \(\dot{z}\) : vitesse verticale.
+
+**Paramètres de référence :**
+
+| Paramètre | Valeur |
+|---|---:|
+| Masse équivalente \(m\) | 816.5 kg |
+| Raideur \(k_c\) | 46 680 N/m |
+| Amortissement \(c_c\) | 7 337 Ns/m |
+| Vitesse initiale \(v_0\) | 3.05 m/s |
+| Accélération gravitationnelle \(g\) | 9.81 m/s² |
+| Durée de simulation | 2 s |
+
+**Résultats principaux :**
+
+| Grandeur | Résultat |
+|---|---:|
+| Compression maximale | 292.619 mm |
+| Temps de compression maximale | 0.2245 s |
+| Force maximale | 22.475 kN |
+| Accélération maximale absolue | 17.716 m/s² |
+| Fréquence propre | 7.5611 rad/s |
+| Taux d'amortissement | 0.5942 |
+
+### 4.2. Modèle à 2 DDL
+
+Le deuxième modèle introduit deux masses :
+- Une masse suspendue représentant une partie de la structure de l'avion.
+- Une masse non suspendue représentant l'ensemble roue et éléments associés.
+
+Le système comprend :
+- Un ressort et un amortisseur représentant l'amortisseur principal.
+- Un ressort représentant la raideur du pneumatique.
+
+**Paramètres de référence :**
+
+| Paramètre | Valeur |
+|---|---:|
+| Masse suspendue \(m_s\) | 680 kg |
+| Masse non suspendue \(m_u\) | 18 kg |
+| Raideur de l'amortisseur \(k_s\) | 46 680 N/m |
+| Amortissement de l'amortisseur \(c_s\) | 7 337 Ns/m |
+| Raideur du pneumatique \(k_t\) | 412 000 N/m |
+| Amortissement du pneumatique \(c_t\) | 0 Ns/m |
+| Vitesse initiale \(v_0\) | 3.05 m/s |
+
+**Résultats principaux :**
+
+| Grandeur | Résultat |
+|---|---:|
+| Compression maximale de l'amortisseur | 263.268 mm |
+| Compression maximale du pneumatique | 53.701 mm |
+| Force maximale de l'amortisseur | 21.799 kN |
+| Force maximale du pneumatique | 22.125 kN |
+| Accélération maximale de la masse suspendue | 22.251 m/s² |
+| Accélération maximale de la masse non suspendue | 131.185 m/s² |
+
+### 4.3. Modèle non linéaire à 2 DDL
+
+Une extension non linéaire du modèle à 2 DDL a été développée afin d'étudier le comportement du système dans des conditions de simulation plus complexes.
+
+Cette partie permet notamment d'étudier l'influence de différentes configurations de paramètres sur :
+- La compression de l'amortisseur.
+- La force transmise.
+- La réponse dynamique des masses.
+- Le bilan énergétique du système.
+
+Deux configurations représentatives sont présentées :
+
+| Cas | Description | Compression maximale | Force maximale |
+|---|---|---:|---:|
+| Case 0 | Configuration de référence | 263.268 mm | 21.799 kN |
+| Case 9 | Configuration combinée renforcée | 216.809 mm | 25.618 kN |
+
+Les simulations sont réalisées à l'aide de `solve_ivp` de SciPy.
+
+## 5. Validation des modèles
+
+Plusieurs méthodes de validation ont été utilisées pour vérifier la cohérence des résultats numériques.
+
+### 5.1. Validation analytique
+
+Les résultats numériques sont comparés aux solutions analytiques disponibles pour certaines configurations simplifiées.
+
+Cette comparaison permet de vérifier la précision de l'intégration numérique.
+
+### 5.2. Validation énergétique
+
+Le bilan énergétique est étudié afin de vérifier la cohérence entre :
+- L'énergie cinétique initiale.
+- L'énergie potentielle élastique.
+- L'énergie dissipée par amortissement.
+- Le résidu énergétique numérique.
+
+Pour le modèle à 2 DDL, le résidu énergétique obtenu est de l'ordre de 0.045 J, soit environ 0.001387 % de l'énergie cinétique initiale.
+
+### 5.3. Comparaison avec la littérature scientifique
+
+Une comparaison avec des résultats publiés dans la littérature scientifique a également été réalisée.
+
+Les données extraites de la Figure 10 de Liu et al. (2023) sont utilisées pour comparer les historiques de charges et évaluer la cohérence des tendances obtenues.
+
+Cette étape permet de confronter les résultats de simulation à des données de référence externes.
+
+## 6. Conception CAO
+
+Une conception géométrique simplifiée du train d'atterrissage a été réalisée sous **SolidWorks**.
+
+L'assemblage comprend notamment :
+- Une roue et son pneumatique.
+- Un axe de roue.
+- Un corps principal d'amortisseur.
+- Un piston d'amortisseur.
+- Des biellettes de liaison.
+- Des axes, bagues et éléments de fixation.
+
+La conception comprend :
+- La modélisation 3D des composants.
+- L'assemblage des différentes pièces.
+- La vérification géométrique de l'ensemble.
+- La réalisation de vues techniques.
+- L'exportation des fichiers au format STEP et PDF.
+
+Les fichiers CAO sont organisés dans le dossier `CAD/`.
+
+> **Remarque :** Il s'agit d'une conception académique simplifiée destinée à illustrer le fonctionnement et l'architecture d'un train d'atterrissage. Elle ne constitue pas une conception certifiée pour une application aéronautique réelle.
+
+## 7. Outils et technologies
+
+| Outil / Technologie | Utilisation |
+|---|---|
+| Python | Modélisation et simulation numérique |
+| NumPy | Calcul numérique |
+| SciPy | Résolution des équations différentielles |
+| Matplotlib | Visualisation des résultats |
+| Pandas | Traitement et exportation des données |
+| SolidWorks | Conception et assemblage 3D |
+| Git / GitHub | Gestion de versions et documentation |
+
+## 8. Structure du dépôt
+
+```text
+Aircraft-Landing-Gear-Dynamics/
+│
+├── landing_1dof/
+│   ├── ...
+│   └── README.md
+│
+├── landing_2dof/
+│   ├── ...
+│   └── README.md
+│
+├── nonlinear_2dof/
+│   ├── ...
+│   └── README.md
+│
+├── validation_F_literature_comparison/
+│   ├── literature_data/
+│   └── ...
+│
+├── CAD/
+│   ├── Parts/
+│   ├── Assembly/
+│   ├── STEP/
+│   ├── Drawings/
+│   └── README.md
+│
+├── MATLAB/
+│
+├── README.md
+└── .gitignore
+```
+
+## 9. Installation et exécution
+
+### Prérequis
+
+- Python 3.x
+- NumPy
+- SciPy
+- Matplotlib
+- Pandas
+
+### Installation des bibliothèques
+
+```bash
+pip install numpy scipy matplotlib pandas
+```
+
+Les scripts de simulation peuvent ensuite être exécutés depuis leurs dossiers respectifs.
+
+Exemple :
+```bash
+python nonlinear_2dof_simulation.py
+```
+
+Les résultats numériques, les fichiers CSV et les figures sont enregistrés dans les dossiers de sortie définis dans les scripts.
+
+## 10. Limites et perspectives
+Malgré les différentes validations réalisées, plusieurs améliorations peuvent être envisagées :
+- Développer une représentation plus détaillée du comportement pneumatique.
+- Introduire des lois d'amortissement plus réalistes.
+- Étudier l'influence de paramètres supplémentaires.
+- Améliorer la représentation géométrique des composants.
+- Étudier les contraintes mécaniques dans les pièces.
+- Réaliser une analyse par éléments finis.
+- Étudier le comportement du système dans différentes conditions d'atterrissage.
+
+## 11. Références bibliographiques
+- Kang et al. (2023), Actuators, Volume 12, Issue 7, Article 287.
+- Liu et al. (2023), données de comparaison issues de la Figure 10 de l'article utilisé dans la validation bibliographique.
+
+## 12. Conclusion
+Ce projet a permis de développer une approche progressive de l'étude dynamique d'un train d'atterrissage d'avion, depuis un modèle simplifié à 1 DDL jusqu'à un modèle non linéaire à 2 DDL.
+
+Les simulations numériques, les validations et les comparaisons bibliographiques permettent d'évaluer la cohérence des modèles développés.
+
+La conception CAO complète cette étude en apportant une représentation géométrique des principaux composants du système.
+
+Ce travail constitue ainsi une première approche combinant mécanique, dynamique, simulation numérique et conception assistée par ordinateur dans le domaine aéronautique.
