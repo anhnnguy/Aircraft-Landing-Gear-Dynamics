@@ -2,7 +2,7 @@
 Modélisation, simulation dynamique et conception CAO 3D d'un amortisseur de train d'atterrissage d'avion.
 
 <p align="center">
-  <img src="CAD_SolidWorks/Images/01_Assembly_Isometric.png" alt="Aircraft Landing Gear 3D Assembly" width="600"/>
+  <img src="CAD_SolidWorks/Images/01_Assembly_Isometric.PNG" alt="Aircraft Landing Gear 3D Assembly" width="600"/>
 </p>
 
 ### Modélisation, simulation dynamique et conception CAO d'un amortisseur de train d'atterrissage d'avion
@@ -179,7 +179,7 @@ Un modèle CAO simplifié du train d'atterrissage (10 pièces, alliage d'acier a
 
 | Assemblage complet | Vue éclatée & Nomenclature (BOM) |
 | :---: | :---: |
-| <img src="CAD_SolidWorks/Images/01_Assembly_Isometric.png" alt="Assemblage complet" width="400"/> | <img src="CAD_SolidWorks/Images/04_Exploded_View.png" alt="Vue éclatée" width="400"/> |
+| <img src="CAD_SolidWorks/Images/01_Assembly_Isometric.PNG" alt="Assemblage complet" width="400"/> | <img src="CAD_SolidWorks/Images/04_Exploded_View.PNG" alt="Vue éclatée" width="400"/> |
 
 Pour plus de détails sur l'architecture mécanique et les plans techniques, consultez [`CAD_SolidWorks/README_verFrance.md`](CAD_SolidWorks/README_verFrance.md).
 
