@@ -108,7 +108,7 @@ Le système comprend :
 | Masse suspendue $m_s$ | 680 kg |
 | Masse non suspendue $m_u$ | 18 kg |
 | Raideur de l'amortisseur $k_s$ | 46 680 N/m |
-| Amortissement de l'amortisseur $c_s0| 7 337 Ns/m |
+| Amortissement de l'amortisseur $c_s$| 7 337 Ns/m |
 | Raideur du pneumatique $k_t$ | 412 000 N/m |
 | Amortissement du pneumatique $c_t$ | 0 Ns/m |
 | Vitesse initiale $v_0$ | 3.05 m/s |
