@@ -64,20 +64,20 @@ La force de contact est nulle lorsque le système n'est plus en contact
 avec le sol.
 
 où :
-- \(k_c\) : raideur équivalente du système.
-- \(c_c\) : coefficient d'amortissement.
-- \(z\) : déplacement vertical.
-- \(\dot{z}\) : vitesse verticale.
+- $k_c$ : raideur équivalente du système.
+- $c_c$ : coefficient d'amortissement.
+- $z$ : déplacement vertical.
+- $\dot{z}$ : vitesse verticale.
 
 **Paramètres de référence :**
 
 | Paramètre | Valeur |
 |---|---:|
-| Masse équivalente \(m\) | 816.5 kg |
-| Raideur \(k_c\) | 46 680 N/m |
-| Amortissement \(c_c\) | 7 337 Ns/m |
-| Vitesse initiale \(v_0\) | 3.05 m/s |
-| Accélération gravitationnelle \(g\) | 9.81 m/s² |
+| Masse équivalente $$m$$ | 816.5 kg |
+| Raideur $k_c$ | 46 680 N/m |
+| Amortissement $c_c$ | 7 337 Ns/m |
+| Vitesse initiale $v_0$ | 3.05 m/s |
+| Accélération gravitationnelle $g$ | 9.81 m/s² |
 | Durée de simulation | 2 s |
 
 **Résultats principaux :**
@@ -105,13 +105,13 @@ Le système comprend :
 
 | Paramètre | Valeur |
 |---|---:|
-| Masse suspendue \(m_s\) | 680 kg |
-| Masse non suspendue \(m_u\) | 18 kg |
-| Raideur de l'amortisseur \(k_s\) | 46 680 N/m |
-| Amortissement de l'amortisseur \(c_s\) | 7 337 Ns/m |
-| Raideur du pneumatique \(k_t\) | 412 000 N/m |
-| Amortissement du pneumatique \(c_t\) | 0 Ns/m |
-| Vitesse initiale \(v_0\) | 3.05 m/s |
+| Masse suspendue $m_s$ | 680 kg |
+| Masse non suspendue $m_u$ | 18 kg |
+| Raideur de l'amortisseur $k_s$ | 46 680 N/m |
+| Amortissement de l'amortisseur $c_s0| 7 337 Ns/m |
+| Raideur du pneumatique $k_t$ | 412 000 N/m |
+| Amortissement du pneumatique $c_t$ | 0 Ns/m |
+| Vitesse initiale $v_0$ | 3.05 m/s |
 
 **Résultats principaux :**
 
