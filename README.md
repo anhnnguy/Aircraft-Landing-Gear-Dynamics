@@ -286,8 +286,16 @@ Malgré les différentes validations réalisées, plusieurs améliorations peuve
 - Étudier le comportement du système dans différentes conditions d'atterrissage.
 
 ## 11. Références bibliographiques
-- Kang et al. (2023), Actuators, Volume 12, Issue 7, Article 287.
-- Liu et al. (2023), données de comparaison issues de la Figure 10 de l'article utilisé dans la validation bibliographique.
+
+1. Kang, B.-H., Jo, B.-H., Kim, B.-G., Hwang, J.-H., & Choi, S.-B. (2023).
+   *Linear and Nonlinear Models for Drop Simulation of an Aircraft Landing Gear System with MR Dampers.*
+   Actuators, 12(7), 287.
+   https://doi.org/10.3390/act12070287
+
+2. Liu, W., Wang, Y., & Ji, Y. (2023).
+   *Landing Impact Load Analysis and Validation of a Civil Aircraft Nose Landing Gear.*
+   Aerospace, 10(11), 953.
+   https://doi.org/10.3390/aerospace10110953
 
 ## 12. Conclusion
 Ce projet a permis de développer une approche progressive de l'étude dynamique d'un train d'atterrissage d'avion, depuis un modèle simplifié à 1 DDL jusqu'à un modèle non linéaire à 2 DDL.
